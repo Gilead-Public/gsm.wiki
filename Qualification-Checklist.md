@@ -31,6 +31,7 @@ All code in {gsm} is written with an expectation that it will be used in qualifi
 # Quality Control Checks
 
 - [ ] devtools::check() passes with no errors/warnings/notes
+- [ ] package docs up to date. devtools::document() doesn't change any files
 - [ ] Using tidyverse best practices for data manipulation
 - [ ] All new dependencies add significant value (start discussion thread)
 - [ ] Standard test suite(e.g. enforcing naming conventions) passes for assessment.
