@@ -4,17 +4,40 @@ All code in {gsm} is written with an expectation that it will be used in qualifi
 
 # Assessment Qualification Checklist
 
-- Files
-   - [ ] {assessment}_Map_Raw.R
-   - [ ] {assessment}_Transform.R
-   - [ ] {assessment}_Analyze.R
-   - [ ] {assessment}_Threshold.R
-   - [ ] {assessment}_Flag.R
-   - [ ] {assessment}_Summarize.R
-   - [ ] {assessment}_Assess.R
-- Documentation 
-  - User Requirements
-  - User Guide
+## File Structure
 
-- Quality Control Checks
-  - [ ] devtools::check() passes with no errors/warnings/notes
+- [ ] Mapping function taking raw form data as input is provided in {assessment}_Map_Raw.R 
+- [ ] The assessment uses the standard GSM workflow. Any deviations are explained in the _Assess.R documentation. 
+    - [ ] {assessment}_Transform.R
+    - [ ] {assessment}_Analyze.R
+    - [ ] {assessment}_Threshold.R
+    - [ ] {assessment}_Flag.R
+    - [ ] {assessment}_Summarize.R
+    - [ ] {assessment}_Assess.R
+
+## Documentation 
+
+- [ ] User Requirements - scrape from test_that docs? 
+- [ ] User Guide Components - autogenerate a user-guide? Or standard R docs ok?  
+    - [ ] Utility Documentation - {assessment}_Assess should have a thorough description of the assessment including:
+        - [ ] Assessment Name
+        - [ ] Assessment Purpose
+        - [ ] Statistical Assumptions 
+        - [ ] Input Data requirements
+        - [ ] Mapping Data requirements - Separate Data requirements should be included in any _map functions
+    - [ ] Parameters - All functions should have detailed documentation of all parameters using standard Roxygen processes. Each parameter should include: parameter name, brief description, usage details, the default value (if any), is it required, list of valid options (if applicable)
+    - [ ] Dependencies - All dependencies should be listed in function headers using @import or @importFrom, and function calls should generally include the package name (e.g. `purrr::map()`). 
+
+# Quality Control Checks
+
+- [ ] devtools::check() passes with no errors/warnings/notes
+- [ ] Using tidyverse best practices for data manipulation
+- [ ] All new dependencies add significant value (start discussion thread)
+- [ ] Standard test suite(e.g. enforcing naming conventions) passes for assessment.
+- [ ] All functions have assessment-specific unit tests that are passing. 
+
+# Process
+
+- [ ] PR with code review ready to merge to dev
+- [ ] This QC checklist copied to PR comment. Comments documenting all unchecked boxes included
+- [ ] All relevant issues linked to PR. 
