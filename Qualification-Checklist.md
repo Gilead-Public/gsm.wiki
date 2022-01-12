@@ -17,7 +17,7 @@ All code in {gsm} is written with an expectation that it will be used in qualifi
 
 ## Documentation 
 
-- [ ] User Requirements - scrape from test_that docs? 
+- [ ] User Requirements + Qualification tests - Captured using {valtools} framework. 
 - [ ] User Guide Components - autogenerate a user-guide? Or standard R docs ok?  
     - [ ] Utility Documentation - {assessment}_Assess should have a thorough description of the assessment including:
         - [ ] Assessment Name
