@@ -2,31 +2,42 @@
 
 All code in {gsm} is written with an expectation that it will be used in qualified systems.
 
-# Assessment Qualification Checklist
+# Qualification Checklist
 
-## File Structure
+## Assess()
 
-- [ ] Mapping function taking raw form data as input is provided in {assessment}_Map_Raw.R 
-- [ ] The assessment uses the standard GSM workflow. Any deviations are explained in the _Assess.R documentation. 
-    - [ ] {assessment}_Transform.R
-    - [ ] {assessment}_Analyze.R
-    - [ ] {assessment}_Threshold.R
-    - [ ] {assessment}_Flag.R
-    - [ ] {assessment}_Summarize.R
-    - [ ] {assessment}_Assess.R
-
-## Documentation 
-
-- [ ] User Requirements + Qualification tests - Captured using {valtools} framework. 
-- [ ] User Guide Components - autogenerate a user-guide? Or standard R docs ok?  
-    - [ ] Utility Documentation - {assessment}_Assess should have a thorough description of the assessment including:
-        - [ ] Assessment Name
-        - [ ] Assessment Purpose
-        - [ ] Statistical Assumptions 
-        - [ ] Input Data requirements
-        - [ ] Mapping Data requirements - Separate Data requirements should be included in any _map functions
+- [ ] A {assessment}_Assess() function uses the Roxygen template provided below and runs the standard GSM workflow.
+- [ ] User Requirements + Qualification tests are captured using {valtools} framework and all checks are passing. 
+- [ ] Documentation - {assessment}_Assess should include a thorough description of the assessment including:
+    - [ ] Assessment Name - Use Roxygen title
+    - [ ] Assessment Purpose - Use Roxygen description
+    - [ ] Statistical Assumptions - Refer to detailed description in Analyze function 
+    - [ ] Input Data requirements - Use custom Roxygen header? 
     - [ ] Parameters - All functions should have detailed documentation of all parameters using standard Roxygen processes. Each parameter should include: parameter name, brief description, usage details, the default value (if any), is it required, list of valid options (if applicable)
-    - [ ] Dependencies - All dependencies should be listed in function headers using @import or @importFrom, and function calls should generally include the package name (e.g. `purrr::map()`). 
+
+
+## Map()
+
+- [ ] map_raw function taking raw form data as input is provided as {assessment}_Map_Raw.R 
+- [ ] Optional function taking adam data as input 
+
+## Transform() 
+
+## Analyze()
+
+## Flag()
+
+## Summarize()
+
+## Package Documentation 
+
+- [ ] Package Checks pass - Generate devtools::check() report. Github Action passes. 
+- [ ] Unit Test results - Generate testthat() report. Github action passes.
+- [ ] Qualification (UAT) report -  Generate valtools() report with User Requirements and results. Github Action passes. 
+- [ ] User Guide - Generate user guide by scraping Roxygen headers.
+- [ ] Change log - Generate pdf summary of PRs using Github API
+   
+
 
 # Quality Control Checks
 
@@ -42,3 +53,4 @@ All code in {gsm} is written with an expectation that it will be used in qualifi
 - [ ] PR with code review ready to merge to dev
 - [ ] This QC checklist copied to PR comment. Comments documenting all unchecked boxes included
 - [ ] All relevant issues linked to PR. 
+- [ ] Dependencies - All dependencies should be listed in function headers using @import or @importFrom, and function calls should generally include the package name (e.g. `purrr::map()`). 
