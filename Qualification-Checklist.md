@@ -1,6 +1,6 @@
 # Intro 
 
-All code in {gsm} is written with an expectation that it will be used in qualified systems.
+All code in {gsm} is written with an expectation that it will be used in qualified systems. This document summarizes our qualification framework, and describes 
 
 # Qualification Checklist
 
