@@ -1,27 +1,35 @@
 # Intro 
 
-All code in {gsm} is written with an expectation that it will be used in qualified systems. This document summarizes our qualification framework, and describes 
+All code in {gsm} is written with an expectation that it will be used in qualified systems. This document summarizes our qualification framework and workflow
 
 # Qualification Checklist
 
 ## Assess()
 
-- [ ] A {assessment}_Assess() function uses the Roxygen template provided below and runs the standard GSM workflow.
+The Assess function wraps all components of an assessment in to a single function. QC is done via Qualification Testing, Standardized Documentation and Code Review. 
+
 - [ ] User Requirements + Qualification tests are captured using {valtools} framework and all checks are passing. 
-- [ ] Documentation - {assessment}_Assess should include a thorough description of the assessment including:
-    - [ ] Assessment Name - Use Roxygen title
-    - [ ] Assessment Purpose - Use Roxygen description
-    - [ ] Statistical Assumptions - Refer to detailed description in Analyze function 
-    - [ ] Input Data requirements - Use custom Roxygen header? 
+- [ ] Documentation - {assessment}_Assess should include a thorough description of the assessment using Roxygen, including:
+    - [ ] Assessment Name - [Roxygen title](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block)
+    - [ ] Assessment Purpose - [Roxygen description](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block)
+    - [ ] Statistical Assumptions - List the statistical methods used and refer to detailed description in Analyze function in a the [Roxygen details](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block) under a Statistics section (`#' @details # Statistical Assumptions`).
+    - [ ] Data Requirements - Briefly describe the data requirements and refer to details in related `map()` and `transform()` functions in the the [Roxygen details](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block) under a Data section (`#' @details # Statistical Requirements`).
     - [ ] Parameters - All functions should have detailed documentation of all parameters using standard Roxygen processes. Each parameter should include: parameter name, brief description, usage details, the default value (if any), is it required, list of valid options (if applicable)
 
 
-## Map()
+## Data Manipulation - Transform() and Map()
 
-- [ ] map_raw function taking raw form data as input is provided as {assessment}_Map_Raw.R 
-- [ ] Optional function taking adam data as input 
+Functions that manipulate clinical data such as Map() and Transform() undergo QC using Unit Tests, Standardized Documentation and Code Review.
 
-## Transform() 
+- [ ] Documentation
+    - [ ] Assessment Name - [Roxygen title](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block)
+    - [ ] Assessment Purpose - [Roxygen description](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block)
+    - [ ] Data Requirements - Provide a full data spec in the the [Roxygen details](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block) under a Data section (`#' @details # Statistical Requirements`).
+    - [ ] Parameters - All functions should have detailed documentation of all parameters using standard Roxygen processes. Each parameter should include: parameter name, brief description, usage details, the default value (if any), is it required, list of valid options (if applicable)
+- [ ] Unit tests
+    - Confirm that informative errors are thrown when data standard is not met. 
+    - Confirm that output specifications are met using standard test data. 
+    - Confirm that tests confirm that missing data is handled appropriately
 
 ## Analyze()
 
