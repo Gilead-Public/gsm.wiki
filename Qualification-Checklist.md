@@ -16,7 +16,6 @@ The Assess function wraps all components of an assessment in to a single functio
     - [ ] Data Requirements - Briefly describe the data requirements and refer to details in related `map()` and `transform()` functions in the the [Roxygen details](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block) under a Data section (`#' @details # Statistical Requirements`).
     - [ ] Parameters - All functions should have detailed documentation of all parameters using standard Roxygen processes. Each parameter should include: parameter name, brief description, usage details, the default value (if any), is it required, list of valid options (if applicable)
 
-
 ## Data Manipulation - Transform() and Map()
 
 Functions that manipulate clinical data such as Map() and Transform() undergo QC using Unit Tests, Standardized Documentation and Code Review.
@@ -33,9 +32,30 @@ Functions that manipulate clinical data such as Map() and Transform() undergo QC
 
 ## Analyze()
 
+Analyze() functions perform statistical analysis to create a site-level statistical results. Analyze functions can be shared across assessments or customized for use in a single assessment. 
+
+- [ ] Documentation
+    - [ ] Assessment Name - [Roxygen title](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block)
+    - [ ] Assessment Purpose - [Roxygen description](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block)
+    - [ ] Statistical Assumptions - Describe the statistical method used and list the  assumptions in a the [Roxygen details](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block) under a Statistics section (`#' @details # Statistical Assumptions`).
+    - [ ] Data Requirements - Provide a full data spec in the the [Roxygen details](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block) under a Data section (`#' @details # Statistical Requirements`).
+    - [ ] Parameters - All functions should have detailed documentation of all parameters using standard Roxygen processes. Each parameter should include: parameter name, brief description, usage details, the default value (if any), is it required, list of valid options (if applicable)
+- [ ] Unit tests written
+- [ ] PR written by statistician 
+- [ ] PR reviewed by statisticians
+
 ## Flag()
 
+Flag() adds flags to the analyzed data to indicate possible statistical outliers. The generic Flag() function should be used when possible. The generic Flag() function has unit tests included. Justification and custom Unit tests should be included for non-standard implementations. 
+
+- [ ] Standard Flag() function is used or Well-documented custom function with unit tests is provided
+
+
 ## Summarize()
+
+Summarize Selects key columns from flagged data to create a data set with standard columns that can be stacked with other assessments.  The generic Summarize() function should be used when possible. 
+
+- [ ] Standard Summarize() function is used or Well-documented custom function with unit tests is provided
 
 ## Package Documentation 
 
