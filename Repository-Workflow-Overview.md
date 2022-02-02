@@ -13,6 +13,9 @@ Fix branches are used to implement any fixes that need to be addressed in the pa
 ### qualify-
 Qualify branches are used to create the necessary elements for qualification of package functions and workflows.  This process is outlined the qualification section of the Wiki.  There should not be any functionality or fixes done in a qualify branch, if issues arise during qualification the issues should be fixed in a fix or feature branch and then merged into dev and finally into the qualify branch once complete.
 
+## admin-
+Any administrative tasks should be done on admin branches.  This could include adding repo documentation, github actions, etc. 
+
 ## Branch Flow
 Branches will flow upwards from feature, fix, or qualify branches into dev, and then from dev into main.  Pull requests should be submitted and reviewed at each stage of this flow.  This flow should be followed whenever possible.   As a general guideline, all code that is merged into dev should be complete along with all documentation, unit testing, and styling per the repository guidelines.
 
