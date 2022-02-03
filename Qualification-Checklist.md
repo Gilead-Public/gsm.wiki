@@ -21,6 +21,7 @@ This checklist should be used as guide for reviewing Pull Requests in GSM.
     - [ ] Basic tests should be included confirming that `stopifnot()` parameter checks are working as expected. 
     - [ ] Basic tests should be included that confirm that the input data has required columns (if any)
     - [ ] Basic tests should be included that confirm that the output data has the expected columns
+    - [ ] Confirm that missing data in required columns is handled appropriately and errors/warnings are produced if needed. 
 - [ ] Basic QC
     - [ ] Code is well commented and easy to read
     - [ ] No file paths or other company-specific data is present. 
@@ -47,11 +48,12 @@ The Assess function wraps all components of an assessment in to a single functio
 ## Data Manipulation - Transform() and Map()
 
 Functions that manipulate clinical data such as Map() and Transform() undergo QC using Unit Tests, Standardized Documentation and Code Review.
-
+- [ ] Coding Guidelines
+    - util-functions are being used if appropriate (e.g. for exposure/time on study calculations)
 - [ ] Unit tests
-    - Confirm that informative errors are thrown when data standard is not met. 
-    - Confirm that output specifications are met using standard test data. 
-    - Confirm that tests confirm that missing data is handled appropriately
+    - Confirm that Map() functions produce output with SubjectID and SiteID columns. When appropriate columns named Count, Exposure and Rate should be included. 
+    - Confirm that Transform() functions produce output with SiteID and N columns. When appropriate columns named TotalCount, TotalExposure and Rate should be included. 
+
 
 ## Analyze()
 
@@ -59,22 +61,24 @@ Analyze() functions perform statistical analysis to create a site-level statisti
 
 - [ ] Documentation
     - [ ] Statistical Assumptions - Describe the statistical method used and list the  assumptions in a the [Roxygen details](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block) under a Statistics section (`#' @details # Statistical Assumptions`).
-- [ ] Workflow
-    - [ ] PR written by statistician 
-    - [ ] PR reviewed by statisticians
+- [ ] Unit Tests
+    - Confirm that output has SiteID, N and PValue columns
 
 ## Flag()
 
 Flag() adds flags to the analyzed data to indicate possible statistical outliers. The generic Flag() function should be used when possible. The generic Flag() function has unit tests included. Justification and custom Unit tests should be included for non-standard implementations. 
 
 - [ ] Standard Flag() function is used or well-documented custom function with unit tests is provided
-
+- [ ] Unit Tests
+    - Confirm that output has SiteID, N, PValue, ThresholdLow, ThresholdHigh, ThresholdCol and Flag columns
 
 ## Summarize()
 
 Summarize Selects key columns from flagged data to create a data set with standard columns that can be stacked with other assessments.  The generic Summarize() function should be used when possible. 
 
 - [ ] Standard Summarize() function is used or Well-documented custom function with unit tests is provided
+- [ ] Unit Tests
+    - Confirm that output has SiteID, N, PValue, Flag, Assessment, Label columns
 
 # Package Documentation 
 
