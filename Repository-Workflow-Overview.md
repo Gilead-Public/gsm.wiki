@@ -8,7 +8,7 @@ All branches in the repository that are not the core branches should follow the 
 fix- branches are used to implement any fixes or features that need to be addressed in the package.  These will be the main working branch set for addressing any issues that are logged.  Each fix- branch should be linked to one or more issues in the repository.  A main fix- branch can be established for creating a new feature centered around the issue that contains the new feature.  Qualification will also use fix- branches and should be linked to an issue that is created for code qualification.  There should not be any functionality or fixes done in a fix- branch used to qualify , if issues arise during qualification the issues should be fixed in a separate fix- branch linked to the issue.
 
 ### release-
-TODO add details
+release- branches are used to review documentation and make release specific updates.  release- branches should be branched off dev once all feature development, QC, and qualification is done.  More information on releases is present in the Releases section of this Wiki below.
 
 ## Development Workflow
 Branches will flow upwards from fix- branches into dev, and then from dev into main.  Pull requests should be submitted and reviewed at each stage of this flow.  This flow should be followed whenever possible.   As a general guideline, all code that is merged into dev should be complete along with all documentation, unit testing, and styling per the repository guidelines.  When developing code the following workflow should be followed.
@@ -36,7 +36,7 @@ Pull requests are used to merge branches.  For the fix- branches pull requests w
 
 # Releases
 
-Releases are done when a new version of the package is finished and qualified.  This is at the discretion of the development team to decide what constitutes enough development for a release.  Releases will need to be both tested through unit tests and qualified through qualification testing to ensure that the package is functioning as intended.  More on qualification can be found in the qualification section of the Wiki.  A release Pull Request template is available for PRs from dev to main for a release.
+Releases are done when a new version of the package is finished and qualified.  This is at the discretion of the development team to decide what constitutes enough development for a release.  Releases will need to be both tested through unit tests and qualified through qualification testing to ensure that the package is functioning as intended.  More on qualification can be found in the qualification section of the Wiki.  A release Pull Request template is available for PRs from the release- branch to main for a release.  To use the release PR  template add `?template=release.md` to the end of your browser URL when creating the release PR and it will change from the default template to the release template.
 
 1. Branch from dev to create a new `release-vx.y.z` branch. 
 2. Update version in new branch. Use Semantic Versioning (TODO Add link)
