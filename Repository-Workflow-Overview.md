@@ -28,7 +28,14 @@ Branches will flow upwards from fix- branches into dev, and then from dev into m
 
 
 # Pull Requests
+
 Pull requests are used to merge branches.  For the fix- branches pull requests will be done into another fix- branch or the dev branch.  To update the main branch a pull request must be done from the dev branch and should follow the release guidelines below.  There are also a set of pull request templates to be used when merging.  These outline the necessary steps involved to ensure code integrity and completion in this branch.  
 
 # Releases
+
 Releases are done when a new version of the package is finished and qualified.  This is at the discretion of the development team to decide what constitutes enough development for a release.  Releases will need to be both tested through unit tests and qualified through qualification testing to ensure that the package is functioning as intended.  More on qualification can be found in the qualification section of the Wiki.  A release Pull Request template is available for PRs from dev to main for a release.
+
+1. Branch from dev to create a new `release-vx.y.z` branch. 
+2. Update version in new branch. Use Semantic Versioning (TODO Add link)
+3. Create PR from `release` to `main` using "Release PR Template"
+4. Assign Reviewer(s) for Quality and QC  
