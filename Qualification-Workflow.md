@@ -5,19 +5,34 @@ Qualification for this repository is done to ensure that the package is function
 Below is an overview of the qualification process.  While not all steps in the process will be used every time they are laid out so both new and existing qualification testers.
 
 ## Setup
-Anyone doing qualification testing must be added to the qualification yaml file. 
+Anyone doing qualification testing must be added to the qualification yml file.  A new user can be added the the yml file by using `valtools::vt_add_users_to_config()` and filling out the prompts.  This should be done for every developer that will be creating qualification tests.
 
 ## Specifications
 Specifications are the expected behaviors that are being tested.  These should be broad pieces of the assessment and will likely cover larger pieces of the qualification documentation whereas test cases will cover the specific pieces being tested.  
 
 ### Specification Document Creation
+One specification document will be created per assessment.  This should be name with the assessment that is being qualified.  For example the qualification specification for the AE Assessment would be called "Specifications_for_AE_Assessment".  This should be done using `valtools::vt_use_req()` 
 
 ### Specification Risk Assessment
+One of the main parts of each assessment is the risk assessment.  This is done in the header section when outlining the requirements. A risk assessment has 3 parts to it, the level, the risk severity, and the impact severity.  The level is made up of the other two pieces and is on a 1 to 5 scale with 5 being the highest risk level and 1 being the lowest.  The risk severity of the specification can be low, medium, or high and corresponds to the risk level that this specification would fail.  The impact severity can be can be low, medium, or high and corresponds to the impact that the specification failing would have.
 
+### Example
+#' @title Specifications for AE Assessment  
+#' @editor Nathan Kosiba  
+#' @editDate 2022-02-08  
+#' @riskAssessment  
+#' 1.1: 5, High Risk, High Impact  
+#' 1.2: 3, Low Risk, High Impact  
+
++ 1.1 Given correct input data an Adverse Event assessment can be done using the poisson method  
++ 1.2 Assessments are correctly grouped by the site variable  
+ 
 ## Test Cases
+Test cases take specifications and turn them into the actual testable pieces that make up the larger specification.
 
 ### Test Case Document Creation
+One test case document will be created per assessment.  This should be name with the assessment that is being qualified.  For example the qualification specification for the AE Assessment would be called "Test_Cases_for_AE_Assessment".  This should be done using `valtools::vt_use_test_case()` 
 
 ## Test Code
-
+Test code is the code that actually tests the test cases, these are directly linked using the test case id.
 
