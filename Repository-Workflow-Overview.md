@@ -19,9 +19,9 @@ Branches will flow upwards from fix- branches into dev, and then from dev into m
 - Developer creates PR into dev and requests review(s)*
 - Before merge, the PR must have the following: 
     - Code reviewer marks PR Approved
-    - Relevant QC Checklists pasted in to PR and completed. 
-        - Unit Test Checklist
+    - Relevant QC Checklists from PR template are completed. 
         - Documentation Checklist 
+        - Unit Test Checklist
         - Qualification Checklist - Specs, test cases, and test code are created to qualify the new code 
     - GitHub checks all passing
     - PR/Issue Metadata complete 
