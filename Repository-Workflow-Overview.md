@@ -7,6 +7,9 @@ All branches in the repository that are not the core branches should follow the 
 ### fix-
 fix- branches are used to implement any fixes or features that need to be addressed in the package.  These will be the main working branch set for addressing any issues that are logged.  Each fix- branch should be linked to one or more issues in the repository.  A main fix- branch can be established for creating a new feature centered around the issue that contains the new feature.  Qualification will also use fix- branches and should be linked to an issue that is created for code qualification.  There should not be any functionality or fixes done in a fix- branch used to qualify , if issues arise during qualification the issues should be fixed in a separate fix- branch linked to the issue.
 
+### release-
+TODO add details
+
 ## Development Workflow
 Branches will flow upwards from fix- branches into dev, and then from dev into main.  Pull requests should be submitted and reviewed at each stage of this flow.  This flow should be followed whenever possible.   As a general guideline, all code that is merged into dev should be complete along with all documentation, unit testing, and styling per the repository guidelines.  When developing code the following workflow should be followed.
 
