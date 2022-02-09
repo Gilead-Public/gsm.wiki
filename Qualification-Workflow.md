@@ -16,8 +16,8 @@ One specification document will be created per assessment.  This should be name 
 ### Specification Risk Assessment
 One of the main parts of each assessment is the risk assessment.  This is done in the header section when outlining the requirements. A risk assessment has 3 parts to it, the level, the risk severity, and the impact severity.  The level is made up of the other two pieces and is on a 1 to 5 scale with 5 being the highest risk level and 1 being the lowest.  The risk severity of the specification can be low, medium, or high and corresponds to the risk level that this specification would fail.  The impact severity can be can be low, medium, or high and corresponds to the impact that the specification failing would have.
 
-```
 ### Example
+```
 #' @title Specifications for AE Assessment  
 #' @editor Nathan Kosiba  
 #' @editDate 2022-02-08  
