@@ -1,8 +1,8 @@
 # Overview
-Qualification for this repository is done to ensure that the package is functioning as intended.  While unit tests should also be written to test the code, qualification testing is used to test that the expected behaviors are happening correctly.  Qualification is done using the valtools package framework which provides a strong documentation structure as well as a cohesive qualification report.  This qualification process will me modified to add new assessments and should be updated whenever there are updates that effect the workflows tested by qualification tests.  Qualification tests are designed to provide developers with a repeatable process that is easy to update and document.
+Qualification for this repository is done to ensure that the package is functioning as intended.  While unit tests should also be written to test the code, qualification testing is used to test that the expected behaviors are happening correctly.  Qualification is done using the valtools package framework which provides a strong documentation structure as well as a cohesive qualification report.  This qualification process will me modified to add new assessments and should be updated whenever there are updates that effect the workflows tested by qualification tests.  Qualification tests are designed to provide developers with a repeatable process that is easy to update and document.  To learn more about qualification/validation with the valtools framework [this whitepaper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Data+Visualisation+%26+Open+Source+Technology/WP059.pdf) has a ton of great information.
 
 # Process
-Below is an overview of the qualification process.  While not all steps in the process will be used every time they are laid out so both new and existing qualification testers.
+Below is an overview of the qualification process.  While not all steps in the process will be used every time they are laid out so both new and existing qualification testers. [This vignette](https://phuse-org.github.io/valtools/articles/starting-validated-package.html) lays out the process for validating a package using valtools and is the basis of the process used here.  
 
 ## Setup
 Anyone doing qualification testing must be added to the qualification yml file.  A new user can be added the the yml file by using `valtools::vt_add_users_to_config()` and filling out the prompts.  This should be done for every developer that will be creating qualification tests.
@@ -28,11 +28,11 @@ One of the main parts of each assessment is the risk assessment.  This is done i
 + 1.2 Assessments are correctly grouped by the site variable  
  
 ## Test Cases
-Test cases take specifications and turn them into the actual testable pieces that make up the larger specification.
+Test cases take specifications and turn them into the actual testable pieces that make up the larger specification.  The test cases are built to confirm that the package meets the requirements laid out for it.  Test cases should be representative of how a user may utilize the program since that will be the most helpful to uncovering defects and supporting test automation.
 
 ### Test Case Document Creation
 One test case document will be created per assessment.  This should be name with the assessment that is being qualified.  For example the qualification specification for the AE Assessment would be called "Test_Cases_for_AE_Assessment".  This should be done using `valtools::vt_use_test_case()` 
 
 ## Test Code
-Test code is the code that actually tests the test cases, these are directly linked using the test case id.
+Test code is the code that actually tests the test cases, these are directly linked using the test case id.  Test code should be written in a clear and concise manner making it quick to execute and easy to review and interpret. 
 
