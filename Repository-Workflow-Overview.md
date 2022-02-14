@@ -40,7 +40,9 @@ All package development takes place by addressing issues in `fix` branches. Each
 # Risk Assessment and QC 
 
 
---- 
+---
+
+- QC Checklists completed in release (or adhoc in discussions)
+
 
 Releases are done when a new version of the package and all associated QC steps are complete. Releases will need to be both tested through unit tests and qualified through qualification testing to ensure that the package is functioning as intended.  More on qualification can be found in the qualification section of the Wiki.  A release Pull Request template is available for PRs from the release- branch to main for a release.  To use the [release PR template](https://github.com/Gilead-BioStats/gsm/blob/dev/.github/PULL_REQUEST_TEMPLATE/release.md) add `?template=release.md` to the end of your browser URL when creating the release PR and it will change from the default template to the release template.  Outlined below is the release process.
-
