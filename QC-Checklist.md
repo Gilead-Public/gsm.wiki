@@ -1,12 +1,8 @@
 # Intro 
 
-All code in {gsm} is written with an expectation that it will be used in qualified systems. This document summarizes our qualification framework and workflow
+This QC checklist is used as part of the development and release workflows described [here](https://github.com/Gilead-BioStats/gsm/wiki). When applied to an Assessment, confirm that each function meets the requirements described. 
 
 # Qualification Checklist
-
-This checklist should be used as guide for reviewing Pull Requests in GSM. 
-
-## All Functions
 
 - [ ] Documentation
     - [ ] Function name captured in [Roxygen title](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html#the-description-block)(e.g. "Adverse Event Assessment")
@@ -18,22 +14,20 @@ This checklist should be used as guide for reviewing Pull Requests in GSM.
     - [ ] At least 1 example is provided under `@examples`
 - [ ] Error Checking
     - [ ]  Basic checks for all all parameters should be included using `stopifnot()` or similar logic. (e.g. `stopifnot("dfInput is not a dataframe"=is.data.frame(dfInput))`)
-    - [ ] Basic tests should be included confirming that `stopifnot()` parameter checks are working as expected. 
-    - [ ] Basic tests should be included that confirm that the input data has required columns (if any)
-    - [ ] Basic tests should be included that confirm that the output data has the expected columns
-    - [ ] Confirm that missing data in required columns is handled appropriately and errors/warnings are produced if needed. 
+    - [ ] Tests confirm that `stopifnot()` parameter checks are working as expected. 
+    - [ ] Tests confirm that the input data has required columns (if any)
+    - [ ] Tests confirm that the output data has the expected columns
+    - [ ] Tests confirm intended functionality for each parameter
+    - [ ] Tests confirm that missing data in required columns is handled appropriately and errors/warnings are produced if needed. 
 - [ ] Basic QC
     - [ ] Code is well commented and easy to read
-    - [ ] No file paths or other company-specific data is present. 
+    - [ ] No file paths or other company-specific data is present
     - [ ] Function calls from non-tidyverse dependencies are called via `::`
     - [ ] devtools::check() passes with no errors/warnings/notes
     - [ ] package docs up to date. devtools::document() doesn't change any files
     - [ ] Uses tidyverse best practices for standard data manipulation (start discussion thread if unclear)
     - [ ] All new dependencies add significant value (start discussion thread)
     - [ ] All GitHub Actions run with no errors
-- [ ] Process
-    - [ ] PR with approved code review ready to merge to dev
-    - [ ] All relevant issues linked to PR
 
 ## Additional Checklist items for specific files
 
@@ -87,6 +81,15 @@ Summarize Selects key columns from flagged data to create a data set with standa
 - [ ] Qualification (UAT) report -  Generate valtools() report with User Requirements and results. Github Action passes. 
 - [ ] User Guide - Generate user guide by scraping Roxygen headers.
 - [ ] Change log - Generate pdf summary of PRs using Github API
+# Package Documentation 
+
+- [ ] Package Checks pass - Generate devtools::check() report. Github Action passes. 
+- [ ] Unit Test results - Generate testthat() report. Github action passes.
+- [ ] Qualification (UAT) report -  Generate valtools() report with User Requirements and results. Github Action passes. 
+- [ ] User Guide - Generate user guide by scraping Roxygen headers.
+- [ ] Change log - Generate pdf summary of PRs using Github API
+   
+
    
 
 
