@@ -38,3 +38,5 @@ One test case document will be created per assessment.  This should be name with
 ## Test Code
 Test code is the code that actually tests the test cases, these are directly linked using the test case id.  Test code should be written in a clear and concise manner making it quick to execute and easy to review and interpret. 
 
+TODO: add part about editing test code with a reminder to update editor/editDate above the test 
+
