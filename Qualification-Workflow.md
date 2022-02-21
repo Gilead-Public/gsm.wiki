@@ -17,7 +17,7 @@ One specification document will be created per assessment.  This should be name 
 One of the main parts of each assessment is the risk assessment.  This is done in the header section when outlining the requirements. A risk assessment has 3 parts to it, the level, the risk severity, and the impact severity.  The level is made up of the other two pieces and is on a 1 to 5 scale with 5 being the highest risk level and 1 being the lowest.  The risk severity of the specification can be low, medium, or high and corresponds to the risk level that this specification would fail.  The impact severity can be can be low, medium, or high and corresponds to the impact that the specification failing would have.
 
 ### Example
-```
+```r
 #' @title Specifications for AE Assessment  
 #' @editor Nathan Kosiba  
 #' @editDate 2022-02-08  
@@ -37,6 +37,24 @@ One test case document will be created per assessment.  This should be name with
 
 ## Test Code
 Test code is the code that actually tests the test cases, these are directly linked using the test case id.  Test code should be written in a clear and concise manner making it quick to execute and easy to review and interpret. 
+
+When writing a test case based on the `{valtools}` framework, be sure to take advantage of the `roxygen2` tags **for each individual test** as noted below:
+```r
+#' @editor Matt Roumaya
+#' @editDate 2022-02-18
+test_that("1.1",{
+test_data <- mtcars
+expect_true(is.data.frame(test_data))
+}
+
+#' @editor Matt Roumaya
+#' @editDate 2022-02-18
+test_that("1.2",{
+test_data <- mtcars
+expect_true(names(mtcars)[1] == "mpg")
+}
+```
+
 
 TODO: add part about editing test code with a reminder to update editor/editDate above the test 
 
