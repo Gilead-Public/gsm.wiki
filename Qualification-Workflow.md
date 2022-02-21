@@ -7,6 +7,14 @@ Below is an overview of the qualification process.  While not all steps in the p
 ## Setup
 Anyone doing qualification testing must be added to the qualification yml file.  A new user can be added the the yml file by using `valtools::vt_add_users_to_config()` and filling out the prompts.  This should be done for every developer that will be creating qualification tests.
 
+### Qualifying a New Function
+
+
+1. Use `valtools::vt_use_req(name = "Specifications_for_FUNCTION_NAME")` to create a markdown file containing broad specifications for qualification of the function. Make sure that **FUNCTION_NAME** is the exact function name used in the package. The markdown file will automatically be setup in the `./vignettes/requirements` folder.
+2. Use `valtools::vt_use_test_case(name = "Test_Cases_for_FUNCTION_NAME")` to create a markdown file containing more specified test cases for qualification of the function. As above, make sure that **FUNCTION_NAME** is exact and consistent. The markdown file will automatically be setup in the `./vignettes/test_cases` folder.
+3. Use `valtools::vt_use_test_code(name = "Tests_for_FUNCTION_NAME")` to create test code for qualification of the function. Similarly, make sure **FUNCTION_NAME** is correct. Code will automatically be setup in the `./vignettes/test_code` folder.
+
+
 ## Specifications
 Specifications are the expected behaviors that are being tested.  These should be broad pieces of the assessment and will likely cover larger pieces of the qualification documentation whereas test cases will cover the specific pieces being tested.  
 
