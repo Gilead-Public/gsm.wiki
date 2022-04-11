@@ -37,12 +37,12 @@ A release is initiated when all feature development, QC, and qualification is do
    - The branch should be named after the version being released (e.g. `release-v1.2.0`) using [semantic versioning](https://semver.org/).
 2. Release Owner updates the version in new branch and pushes commit. The branch should be named after the version being released (e.g. `release-v1.2.0`)
 3. Release Owner creates PR from `release` to `main` 
-    - Use the [release PR template](https://github.com/Gilead-BioStats/gsm/blob/dev/.github/PULL_REQUEST_TEMPLATE/release.md) by adding `?template=release.md` to the URL when creating the PR.
+    - Use the [release PR template](https://github.com/Gilead-BioStats/gsm/blob/dev/.github/PULL_REQUEST_TEMPLATE/release.md) by adding `?template=release.md` to the URL when creating the PR (Or, click the link, click `raw`, and copy/paste the markdown into the PR.)
    - Assign PR to self
    - Requests QC review(s)
    - Assign milestone
    - Complete Risk Assessments for each Assessment/Feature added using PR Template
-   - Create Comments with QC checklist for each selected Assessment/Feature 
+   - Create Comments in the PR with a unique QC checklist for each selected Assessment/Feature. ([Example for v0.1.0](https://github.com/Gilead-BioStats/gsm/pull/194))
 4. QC Reviewer(s) conducts review
    - Complete all QC checklists in PR
    - Complete all items in Release Checklist
