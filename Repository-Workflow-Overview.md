@@ -1,31 +1,30 @@
 # Overview
 
 The core branches that are used in this repository are:
-- `dev` contains the development version of the package
-- `main` Production version of the package 
-- `fix` branches are used to develop new functionality in the package. See the Development Workflow section below for more details. 
-- `release` branches are used conduct regression testing and finalize QC documentation for a release. See the Release Workflow Section for more details.
+- `main`: Branch that contains the production version of the package.
+- `release`: Branches that are used conduct regression testing and finalize QC documentation for a release. See the [Release Process Section](#release-process) for more details.
+- `dev`: Branch that contains the development version of the package.
+- `fix`: Branches that are used to develop new functionality in the package. See the [Development Process](#development-process) section below for more details. 
 
 # Development Process
 
-All package development takes place by addressing issues in `fix` branches. Each `fix` branch should be linked to one or more GitHub issues, which should be referenced in the branch name. For example, `fix-111` addresses issue #111. QC tasks including documentation, testing and Qualification may also use `fix` branches and associated issues. 
+All package development takes place by addressing issues in `fix` branches. Each `fix` branch should be linked to one or more GitHub issues, which should be referenced in the branch name. For example, `fix-111` addresses issue #111. Tasks related to documentation, testing and/or qualification may also use `fix` branches and associated issues. 
 
 ## `fix` Branch Workflow
 
 1. Create issue(s) defining addition(s)
+    - Select the appropriate template to use, one of: `Bugfix`, `Feature Issue`, or `QC Issue`
     - Assign issue to developer(s)
     - Assign Milestone
-2. Developer codes `fix` branch with new feature development
+2. Developer codes `fix` branch with updates to code
 3. Developer creates PR into `dev` using the default PR template and does the following
     - Assign PR to self
     - Requests review(s)
     - Assign milestone
     - Link to associated issue(s)
-    - Fill out Risk Assessment Template (See Risk Assessment section below for details)
 4. Before merge, the PR must have the following: 
     - PR Approved by code reviewers
     - GitHub checks all passing
-    - All Risk Mitigation steps should be addressed. Updates can be included in the PR or issues can be filed for future work. 
 5. Branch is merged to `dev`
 
 # Release Process
