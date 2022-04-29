@@ -5,6 +5,7 @@ The GSM package will perform statistical assessments primarily focused on detect
 Papers on Centralized Statistical Monitoring:
 * https://documents.pub/reader/full/centralized-statistical-monitoring-to-detect-data-integrity-issues-statisticalcentralized
 * https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7308734/
+* https://www.magiworld.org/Journal/2014/1411_Centralized.pdf
 
 EMA/FDA Guidance on RBM:
 * https://www.fda.gov/media/121479/download
@@ -14,6 +15,7 @@ EMA/FDA Guidance on RBM:
 
 RBQM:
 * https://www.acrohealth.org/wp-content/uploads/2019/10/CRO-Forum-RBQM-Oversight-Paper-FINAL-Oct-2019.pdf
+* http://www.transceleratebiopharmainc.com/wp-content/uploads/2017/09/Risk-Based-Quality-Managment.pdf
 
 Industry Examples:
 * Cluepoints: https://cluepoints.com/
