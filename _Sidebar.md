@@ -1,12 +1,15 @@
 [Intro](https://github.com/Gilead-BioStats/gsm/blob/dev/README.md)
 
-# Vignettes
+**Vignettes**
 
-- [Data Pipeline](Data-Pipeline-Vignette)
-- [Cookbook](Cookbook-Vignette) 
+[Data Pipeline](Data-Pipeline-Vignette)
 
-# Process and Workflows
+[Cookbook](Cookbook-Vignette) 
 
-- Contributor Guidelines - Coming soon
-- [Qualification Workflows](https://github.com/Gilead-BioStats/gsm/wiki/Qualification-Workflow)
-- [QC Checklist](https://github.com/Gilead-BioStats/gsm/wiki/QC-Checklist)
+**Process and Workflows**
+
+Contributor Guidelines (Coming soon)
+
+[Qualification Workflows](https://github.com/Gilead-BioStats/gsm/wiki/Qualification-Workflow)
+
+[QC Checklist](https://github.com/Gilead-BioStats/gsm/wiki/QC-Checklist)
