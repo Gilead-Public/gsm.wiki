@@ -132,7 +132,9 @@ multiple_assessments <- Study_Assess()
 
 ### Using user-provided Raw+ data
 
-For the scope of this example, the data found in {clindata} will pose as user-provided Raw+ data, but this will likely come from Raw+ case report data. The example below illustrates that a user can pass a named list of Raw+ data to the `lData` parameter. 
+For the scope of this example, the data found in {clindata} will pose as user-provided Raw+ data, but this will likely come from Raw+ case report data. 
+
+The example below illustrates that a user can pass a named list of Raw+ data to the `lData` parameter. 
 
 ```
 library(gsm)
@@ -168,4 +170,32 @@ multiple_assessments <- Study_Assess(lData = assessment_data)
 Note that `Study_Assess()` provides verbose console output alerting the user to success, warnings, or errors with the workflow.
 
  
-## Example 4 - Running Multiple Assessments using Raw data
+## Example 4 - Filtering Subject-Level Data For Multiple Assessments
+
+Let's take a closer look at functionality that is built into `Study_Assess()`. As a practical example, a user may want to keep subjects from an assessment based on a some criteria (e.g., a specific site, region, etc.). 
+
+This can be done by performing some preliminary data wrangling before passing the subject-level data to `lData`, but for the example below, we will use a custom `lMapping` and a named list passed to `lSubjFilters`. (For a more detailed overview of mapping specifications, refer to the [Data Pipeline Vignette](https://github.com/Gilead-BioStats/gsm/wiki/Data-Pipeline-Vignette).)
+
+For this example, we will only keep subjects who have `SiteID == "X010X"`:
+
+```
+library(gsm)
+library(clindata)
+library(dplyr)
+
+# Start with the default lMapping
+custom_mapping <- clindata::mapping_rawplus
+
+# Add the value to filter on to the custom mapping for dfSUBJ
+custom_mapping$dfSUBJ$strSiteVal <- "X010X"
+
+# Create a list to pass to lSubjFilters
+custom_filter <- list(
+  strSiteCol = "strSiteVal"
+)
+
+# Run the assessments
+multiple_assessments <- Study_Assess(lMapping = custom_mapping, lSubjFilters = custom_filter)
+```
+
+
