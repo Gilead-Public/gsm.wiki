@@ -75,14 +75,14 @@ dfAE <- clindata::raw_ae %>%
   select(
     SubjectID = SUBJID, 
     AE_SERIOUS = AESER
-    ) %>% 
+  ) %>% 
   mutate(
     AE_TE_FLAG = sample(c(TRUE, FALSE), n(),  replace = TRUE),
     AE_GRADE = sample(1:4, n(), replace = TRUE)
-    ) %>% 
+  ) %>% 
   filter(
     !is.na(SubjectID) & SubjectID != ""
-    )
+  )
 
 # Configure raw subject-level data for correct input for dfSUBJ
 dfSUBJ <- clindata::CreateSUBJ(
@@ -92,16 +92,20 @@ dfSUBJ <- clindata::CreateSUBJ(
   dfVisit = clindata::raw_visdt,
   dfStud = clindata::raw_studcomp,
   dfSdrg = clindata::raw_sdrgcomp
-  ) %>%
+) %>%
   filter(
     !is.na(TimeOnTreatment),
     !is.na(SubjectID) & SubjectID != ""
   )
 
-AE_Map_Raw(
+# Map Domain-level data to the input data standard for the selected assessment
+dfInput <- AE_Map_Raw(
   dfs = list(dfAE = dfAE, dfSUBJ = dfSUBJ), 
   bQuiet = FALSE
-  )
+)
+
+# Run the assessment
+ae_assess <- AE_Assess(dfInput)
 ```
 ### Troubleshooting Tips
 - When using non-standard data, it will be helpful to reference the data specification for required column names for a given assessment. Run `?AE_Map_Raw` to view the documentation, and consult the **Data specification** section.
@@ -114,14 +118,52 @@ Now, let's take a look at running multiple assessments instead of focusing solel
 
 Running multiple assessments in {gsm} is made possible by the `Study_Assess()` function. By default, `Study_Assess()` uses sample data from {clindata} that is hard-coded to the `lData` parameter. Users can also provide their own Raw+ input data to the `lData` parameter.
 
+### Using sample data from {clindata}
+
 To run multiple assessments using sample data from {clindata}, simply run the following:
 ```
 library(gsm)
 library(clindata)
 library(safetyData)
 
+# Run multiple assessments
 multiple_assessments <- Study_Assess()
 ```
+
+### Using user-provided Raw+ data
+
+For the scope of this example, the data found in {clindata} will pose as user-provided Raw+ data, but this will likely come from Raw+ case report data. The example below illustrates that a user can pass a named list of Raw+ data to the `lData` parameter. 
+
+```
+library(gsm)
+library(clindata)
+library(dplyr)
+
+# Include AE data where AE_GRADE is greater than 1
+dfAE <- clindata::rawplus_ae %>% 
+  filter(
+    AE_GRADE > 1
+  )
+
+# Specify Raw+ data domains
+dfSUBJ <- clindata::rawplus_subj
+dfIE <- clindata::rawplus_ie
+dfPD <- clindata::rawplus_pd
+dfCONSENT <- clindata::rawplus_consent
+
+# Create named list of assessment data
+assessment_data <- list(
+  dfAE = dfAE,
+  dfIE = dfIE,
+  dfPD = dfPD,
+  dfCONSENT = dfCONSENT,
+  dfSUBJ = dfSUBJ
+)
+
+# Run multiple assessments
+multiple_assessments <- Study_Assess(lData = assessment_data)
+```
+
 
 Note that `Study_Assess()` provides verbose console output alerting the user to success, warnings, or errors with the workflow.
 
