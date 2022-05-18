@@ -4,6 +4,8 @@ The {gsm} package provides a standardized workflow that leverages Key Risk Indic
  
 # KRI Data Pipeline
 
+![image](https://user-images.githubusercontent.com/3680095/169086356-e31ab9a5-c709-46cf-9bd9-68b7bdbba72b.png)
+
 < add overview describing KRI calculation work flow `Filter -> Map -> Assess` > 
 
 ## Assessment Data Pipeline
