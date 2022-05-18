@@ -1,26 +1,23 @@
 # Analysis Workflows
 
-This vignette describes analysis workflows for `{gsm}`. 
+This vignette contains a series of examples showing how to run analysis workflows for the {gsm} package. 
+
+## Overview
+
+The purpose of this vignette is to demonstrate key functionality in the form of code snippets by using sample data from {clindata}. 
+
+For a detailed explanation of the {gsm} package, including data pipeline, data specifications, and other technical details, see the [Data Pipeline Vignette](https://github.com/Gilead-BioStats/gsm/wiki/Data-Pipeline-Vignette)
 
 ## Setup and Installation
 
-### Create a Personal Access Token
-Before installing `{gsm}`, you must create a personal access token (PAT) on GitHub, because both `{gsm}` and `{clindata}` live in the **Gilead-BioStats** private repository. Be sure to follow Gilead best practices for single sign-on and multi-factor authorization. 
+### Install {gsm}, {clindata}, and {safetyData}
 
-* Use [this guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) to set up a PAT. **Make sure to save your PAT in a secure location, following best practices to keep your PAT safe.**
-* Once your PAT is set up, follow [these steps](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on) to authorize your token.   
-
-### Install `{gsm}`, `{clindata}`, and `{safetyData}`
-
-First, you must register your PAT to gain access to the private repositories. Do this by running:
-```
-credentials::set_github_pat()
-```
-This will prompt a pop-up window to provide your secure PAT.
-
-Next, run the following to install `{clindata}`, `{safetyData}`, and `{gsm}`. 
+Run the following:
 
 ```
+## Install devtools
+install.packages('devtools')
+
 ## Install and load sample raw data
 devtools::install_github("Gilead-BioStats/clindata", ref = "main")
 library(clindata)
@@ -33,10 +30,14 @@ library(safetyData)
 devtools::install_github("Gilead-BioStats/gsm", ref = "main")
 library(gsm)
 ```
+To use the most recent development version from GitHub, run: 
+```
+devtools::install_github("Gilead-BioStats/gsm", ref = "dev")
+```
 
 ## Example 1 - Running a Single Assessment
 
-All assessments can be run as standalone processes that create several useful data summaries and a visualization. The `{gsm}` data pipeline is described in detail in the [data pipeline vignette](https://github.com/Gilead-BioStats/gsm/wiki/Data-Pipeline-Vignette). 
+All assessments can be run as standalone processes that create several useful data summaries and a visualization. 
 
 Running a single assessment is a 2-step process: 
 
@@ -54,12 +55,75 @@ dfInput <- AE_Map_Raw()
 
 # Run the assessment
 ae_assess <- AE_Assess(dfInput)
+
+# Run the assessment using the Wilcoxon statistical model
+ae_assess_wilcoxon <- AE_Assess(dfInput, strMethod = "wilcoxon")
 ```
 
 Each assessment has representative examples in the help files - the example above was adapted from the example in `?AE_Assess`.
 
 ## Example 2 - Running a Single Assessment on non-standard data
+Next, let's run the same assessment above, but this time using non-standard data. {gsm} is configured to accept Raw+ data by default, so for non-standard data, the user must perform some data transformations to pass to a mapping function. 
+
+```
+library(gsm)
+library(clindata)
+library(dplyr)
+
+# Configure raw AE data for correct input for dfAE
+dfAE <- clindata::raw_ae %>% 
+  select(
+    SubjectID = SUBJID, 
+    AE_SERIOUS = AESER
+    ) %>% 
+  mutate(
+    AE_TE_FLAG = sample(c(TRUE, FALSE), n(),  replace = TRUE),
+    AE_GRADE = sample(1:4, n(), replace = TRUE)
+    ) %>% 
+  filter(
+    !is.na(SubjectID) & SubjectID != ""
+    )
+
+# Configure raw subject-level data for correct input for dfSUBJ
+dfSUBJ <- clindata::CreateSUBJ(
+  dfDm = clindata::raw_dm,
+  dfIXRSrand = clindata::raw_iwrsrand,
+  dfEx = clindata::raw_ex,
+  dfVisit = clindata::raw_visdt,
+  dfStud = clindata::raw_studcomp,
+  dfSdrg = clindata::raw_sdrgcomp
+  ) %>%
+  filter(
+    !is.na(TimeOnTreatment),
+    !is.na(SubjectID) & SubjectID != ""
+  )
+
+AE_Map_Raw(
+  dfs = list(dfAE = dfAE, dfSUBJ = dfSUBJ), 
+  bQuiet = FALSE
+  )
+```
+### Troubleshooting Tips
+- When using non-standard data, it will be helpful to reference the data specification for required column names for a given assessment. Run `?AE_Map_Raw` to view the documentation, and consult the **Data specification** section.
+- If a mapping function returns `NULL`, it may be helpful to set `bQuiet == FALSE` to view diagnostic error messages that will point to the column or columns that are causing issues.
+- Additionally, it may be helpful to set `bReturnChecks == TRUE`, which will return a list of checks that are run on all input data to ensure that all requirements (e.g., required columns, data types, unique, or non-missing data) are met.
 
 ## Example 3 - Running Multiple Assessments using Raw+ data
+
+Now, let's take a look at running multiple assessments instead of focusing solely on Adverse Events. 
+
+Running multiple assessments in {gsm} is made possible by the `Study_Assess()` function. By default, `Study_Assess()` uses sample data from {clindata} that is hard-coded to the `lData` parameter. Users can also provide their own Raw+ input data to the `lData` parameter.
+
+To run multiple assessments using sample data from {clindata}, simply run the following:
+```
+library(gsm)
+library(clindata)
+library(safetyData)
+
+multiple_assessments <- Study_Assess()
+```
+
+Note that `Study_Assess()` provides verbose console output alerting the user to success, warnings, or errors with the workflow.
+
  
 ## Example 4 - Running Multiple Assessments using Raw data
