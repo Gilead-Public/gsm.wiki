@@ -197,5 +197,12 @@ custom_filter <- list(
 # Run the assessments
 multiple_assessments <- Study_Assess(lMapping = custom_mapping, lSubjFilters = custom_filter)
 ```
+Note that `Study_Assess()` provides detailed information about `FilterDomain()`, which shows the number of rows dropped when filtering subject-level data:
+```
+── Checking Input Data for `FilterDomain()` ──
 
+✔ No issues found for dfSUBJ domain
+Filtering on SiteID == X010X
+✔ Filtered on `SiteID=X010X`, to drop 1269 rows from 1297 to 28 rows.
+```
 
