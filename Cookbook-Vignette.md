@@ -242,3 +242,36 @@ Study_AssessmentReport(lAssessments = multiple_assessments, bViewReport = TRUE)
 Here's an example of a report that shows no errors: 
 
 ![image](https://user-images.githubusercontent.com/40671730/169323890-b084efdb-2eea-43e9-b86b-4cf5770689bd.png)
+
+# Visualizations
+
+By default, all `*_Assess()` functions return a visualization whether run individually or in the `Study_Assess()` workflow.
+
+## Example 7 - Creating a Scatter Plot for a Poisson Distribution
+
+In some cases, a user may want to produce a visualization separately to make additional customizations. 
+
+Below is an example using the default Poisson statistical model for `AE_Assess()`:
+
+```
+library(gsm)
+library(clindata)
+
+# Map Domain-level data to the input data standard for the selected assessment
+dfInput <- AE_Map_Raw()
+
+# Run the assessment
+ae_assessment <- AE_Assess(dfInput)
+
+# Create threshold boundaries 
+dfBounds <- Analyze_Poisson_PredictBounds(
+  dfTransformed = ae_assessment$dfTransformed,
+  vThreshold = c(-5, 5)
+  )
+
+# Create the visualization
+Visualize_Scatter(
+  dfFlagged = ae_assessment$dfFlagged, 
+  dfBounds = dfBounds
+  )
+```
