@@ -247,7 +247,9 @@ Here's an example of a report that shows no errors:
 
 By default, all `*_Assess()` functions return a visualization whether run individually or in the `Study_Assess()` workflow.
 
-## Example 7 - Creating a Scatter Plot for a Poisson Distribution
+## Example 7 - Creating a Scatter Plot for a Poisson Model
+
+Currently, {gsm} creates scatter plots for Adverse Event and Protocol Deviation assessments. 
 
 In some cases, a user may want to produce a visualization separately to make additional customizations. 
 
@@ -274,4 +276,21 @@ Visualize_Scatter(
   dfFlagged = ae_assessment$dfFlagged, 
   dfBounds = dfBounds
   )
+```
+
+Creating a scatter plot for a Wilcoxon model is similar to the example above, but there are no threshold boundaries. 
+
+```
+library(gsm)
+library(clindata)
+
+# Map Domain-level data to the input data standard for the selected assessment
+dfInput <- AE_Map_Raw()
+
+# Run the assessment
+ae_assessment <- AE_Assess(dfInput, strMethod = "wilcoxon")
+
+# Create the visualization
+Visualize_Scatter(dfFlagged = ae_assessment$dfFlagged)
+
 ```
