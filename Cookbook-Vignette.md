@@ -134,7 +134,9 @@ multiple_assessments <- Study_Assess()
 
 For the scope of this example, the data found in {clindata} will pose as user-provided Raw+ data, but this will likely come from Raw+ case report data. 
 
-The example below illustrates that a user can pass a named list of Raw+ data to the `lData` parameter. 
+The example below illustrates that a user can pass a _named*_ list of Raw+ data to the `lData` parameter. 
+
+_*`lData` expects a named list. To see a list of default data frame names, run `names(clindata::mapping_rawplus)`_
 
 ```
 library(gsm)
@@ -206,3 +208,37 @@ Filtering on SiteID == X010X
 ✔ Filtered on `SiteID=X010X`, to drop 1269 rows from 1297 to 28 rows.
 ```
 
+# Reporting
+
+## Example 5 - Creating an Assessment Overview Report for Multiple Assessments
+
+The `Study_Report()` function creates the **Assessment Overview Report**, which is an HTML document that contains tables, visualizations, and error logging for all assessments run in the `Study_Assess()` workflow. 
+
+Let's create a report using sample data from {clindata}:
+
+```
+library(gsm)
+library(clindata)
+
+multiple_assessments <- Study_Assess()
+
+Study_Report(strAssessments = multiple_assessments, lMeta = list(label = "My Study"))
+```
+The report will render and be saved to  your current working directory. You can optionally set an output directory using the `strOutpath` parameter.
+
+## Example 6 - Viewing Error Checking Report
+
+The **Assessment Overview Report** contains a Data Check Summary table in the appendix, which can be helpful for troubleshooting issues with input data provided to `lData` in `Study_Assess()`. 
+
+To view the report directly as an object in your IDE, run: 
+```
+library(gsm)
+library(clindata)
+
+multiple_assessments <- Study_Assess()
+
+Study_AssessmentReport(lAssessments = multiple_assessments, bViewReport = TRUE)
+```
+Here's an example of a report that shows no errors: 
+
+![image](https://user-images.githubusercontent.com/40671730/169323890-b084efdb-2eea-43e9-b86b-4cf5770689bd.png)
