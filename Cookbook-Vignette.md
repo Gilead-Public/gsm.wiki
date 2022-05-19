@@ -247,7 +247,7 @@ Here's an example of a report that shows no errors:
 
 By default, all `*_Assess()` functions return a visualization whether run individually or in the `Study_Assess()` workflow.
 
-## Example 7 - Creating a Scatter Plot for a Poisson Model
+## Example 7 - Creating a Scatter Plot
 
 Currently, {gsm} creates scatter plots for Adverse Event and Protocol Deviation assessments. 
 
