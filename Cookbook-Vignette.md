@@ -351,7 +351,38 @@ workflow:
     output: lResults
 ```
 
-Next, overwrite the `consent` workflow in the default Assessments Specification. This is done by reading in `consent_assessment_yaml.yaml`, and updating the `consent` list from `gsm::MakeAssessmentList()`:
+After setting up a custom YAML mapping, there are a few more steps in setting up input values for `Study_Assess()`: 
+1. Read in the default assessment mapping from `gsm::MakeAssessmentList()`.
+2. Overwrite `lAssessmentsCustom$consent` with the custom YAML file (`consent_assessment_yaml.yaml`).
+3. Add a name value to the custom assessment list.
+4. Add a relative path to the custom assessment list, to show where the custom YAML file is stored.
+5. Read in the default Raw+ mappings from {clindata}.
+6. Add the value to sort `strTypeCol` on. 
+7. Run the `Study_Assess()` workflow.
 
+```r
+ library(gsm)
+library(clindata)
+library(yaml)
+
+# 1. read in default Assessment mapping
+lAssessmentsCustom <- MakeAssessmentList()
+
+# 2. apply custom consent assessment mapping
+lAssessmentsCustom$consent <- yaml::read_yaml("consent_assessment_yaml.yaml")
+
+# 3. add a name value 
+lAssessmentsCustom$consent$name <- "consent"
+
+# 4. add location of custom yaml file
+lAssessmentsCustom$consent$path <- getwd()
+
+# 5. read in default data set mappings from clindata
+lMappingCustom <- clindata::mapping_rawplus
+
+# 6. add strTypeVal, value for strTypeCol to filter on
+lMappingCustom$dfCONSENT$strTypeVal <- "MAINCONSENT"
+
+# 7. run the Study_Assess workflow
+customStudy <- Study_Assess(lMapping = lMappingCustom, lAssessments = lAssessmentsCustom)
 ```
- 
