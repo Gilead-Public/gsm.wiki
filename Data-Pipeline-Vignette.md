@@ -44,32 +44,34 @@ Below is an overview of each YAML specification for the Adverse Events assessmen
 
 ### Assessments Specification
 
-Below is a sample Assessments YAML file for the Adverse Events assessment, as well as a table describing the required metadata that can be customized accordingly.
+Below is a sample Assessments YAML file for the Adverse Events assessment, as well as a nested table describing the required metadata that can be customized accordingly.
 
-| YAML Tag                                 | Description                                                                                                                                                                  |
-|------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| label: Treatment-Emergent Adverse Events | Label used to describe the assessment.                                                                                                                                       |
-| tags:                                    | Labels to be appended as a column to summary data. The first value will   be the column name, and the second value will be the row value for all rows   in the summary data. |
-| Assessment: Safety                       | Creates a column "Assessment" with the value "Safety"   in the summary data.                                                                                                 |
-| Label: AEs                               | Creates a column "Label" with the value "AEs" in the   summary data.                                                                                                         |
-| workflow:                                | The workflow specification begins the steps in a given assessment.                                                                                                           |
-| -name: FilterDomain                      | Initiates the {gsm} function FilterDomain().                                                                                                                                 |
-| inputs:                                  | Specifies the required input data for FilterDomain().                                                                                                                        |
-| output:                                  | Specifies the required output data for FilterDomain() to be used as input   data in the next step in the workflow.                                                           |
-| params:                                  | Specifies parameters to be passed to FilterDomain().                                                                                                                         |
-| strDomain: dfAE                          | Specifies the domain that will be filtered.                                                                                                                                  |
-| strColParam: strTreatmentEmergentCol     | Specifies that the strTreatmentEmergentCol will be used to filter dfAE.                                                                                                      |
-| strValParam: strTreatmentEmergentVal     | Specifies the value that strTreatmentEmergentCol will be filtered on.                                                                                                        |
-| -name: AE_Map_Raw                        | Initiates the {gsm} function AE_Map_Raw().                                                                                                                                   |
-| inputs:                                  | Because AE_Map_Raw() requires two inputs, a colon is used to list   multiple inputs.                                                                                         |
-| - dfAE                                   | Specifies event-level data to be used in AE_Map_Raw().                                                                                                                       |
-| - dfSUBJ                                 | Specifies subject-level data to be used in AE_Map_Raw().                                                                                                                     |
-| output: dfInput                          | Specifies the required output data for AE_Map_Raw() to be used as input   data in the next step in the workflow.                                                             |
-| -name: AE_Assess                         | Initiates the {gsm} function AE_Assess().                                                                                                                                    |
-| inputs: dfInput                          | Specifies the required input data for AE_Assess().                                                                                                                           |
-| output:                                  | Specifies the required output data for AE_Assess().                                                                                                                          |
-| params:                                  | Specifies parameters to be passed to AE_Assess().                                                                                                                            |
-| strMethod: "poisson"                     | Specifies that a poisson model will be used in AE_Assess().                                                                                                                  |
+* `label`: Label used to describe the assessment, in this case "Treatment-Emergent Adverse Events"
+* `tags`: Labels to be appended as a column to summary data. The first value will be the column name, and the second value will be the row value for all rows in the summary data.
+  *  `Assessment`: Creates a column "Assessment" with the value "Safety" in the summary data.
+  *  `Label`: Creates a column "Label" with the value "AEs" in the summary data.
+*  `workflow`: The workflow specification begins the steps in a given assessment.
+     * `-name`: Initiates the {gsm} function FilterDomain().
+     * `inputs`: Specifies the required input data for FilterDomain().
+     * `output`: Specifies the required output data for FilterDomain() to be used as input data in the next step in the workflow.
+     * `params`: Specifies parameters to be passed to FilterDomain().
+       * `strDomain`: Specifies the domain that will be filtered.
+       * `strColParam`: Specifies that the strTreatmentEmergentCol will be used to filter dfAE.
+       * `strValParam`: Specifies the value that strTreatmentEmergentCol will be filtered on.
+     * `-name`: Initiates the {gsm} function AE_Map_Raw().
+     * `inputs`: Because AE_Map_Raw() requires two inputs, a colon is used to list multiple inputs.
+       * `-dfAE`: Specifies event-level data to be used in AE_Map_Raw().
+       * `-dfSUBJ`: Specifies subject-level data to be used in AE_Map_Raw().
+     * `output`: Specifies the required output data for AE_Map_Raw() to be used as input data in the next step in the workflow.
+     * `-name`: Initiates the {gsm} function AE_Assess().
+     * `inputs`: Specifies the required input data for AE_Assess().
+     * `output`: Specifies the required output data for AE_Assess().
+     * `params`: Specifies parameters to be passed to AE_Assess().
+       * `strMethod`: Specifies that a poisson model will be used in AE_Assess().
+
+
+
+
 ```
 label: Treatment-Emergent Adverse Events
 tags:
