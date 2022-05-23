@@ -294,3 +294,64 @@ ae_assessment <- AE_Assess(dfInput, strMethod = "wilcoxon")
 Visualize_Scatter(dfFlagged = ae_assessment$dfFlagged)
 
 ```
+# Custom Mapping/YAML Specs
+
+As mentioned in the [Data Pipeline Vignette](https://github.com/Gilead-BioStats/gsm/wiki/Data-Pipeline-Vignette#metadata-technical-specifications), `Study_Assess()` triggers a workflow that uses pre-defined YAML specs that organizes all of the required metadata for a given assessment or set of assessments. 
+
+In some cases, the user might want to configure their own mappings, which can be done by providing custom YAML mappings for one or more assessments. 
+
+Let's take a look at a few examples of editing YAML files for a custom workflow below. 
+
+## Example 8 - Adding a Filtering Step to the Consent Assessment
+
+In the default Assessment Specification for Consent, there is no filter step. Let's add a step that filters the `dfCONSENT` dataframe so all values of `CONSENT_TYPE == "MAINCONSENT"`:
+
+The default Assessments mapping for the Consent Assessment looks like this: 
+
+```yaml
+label: Consent Workflow
+tags:
+  Assessment: Consent
+  Label: Consent
+workflow:
+  - name: Consent_Map_Raw
+    inputs:
+      - dfCONSENT
+      - dfSUBJ
+    output: dfInput
+  - name: Consent_Assess
+    inputs: dfInput
+    output: lResults
+```
+
+First, add the `FilterDomain` steps to the mapping above. Because `dfCONSENT` needs to be filtered before it is used in `Consent_Map_Raw`, it needs to be placed first in the workflow. 
+
+The updated YAML file should look like this, and then saved to a folder. Let's name it `consent_assessment_yaml.yaml`.
+
+```yaml
+label: Consent Workflow
+tags:
+  Assessment: Consent
+  Label: Consent
+workflow:
+  - name: FilterDomain
+    inputs: dfCONSENT
+    output: dfCONSENT
+    params:
+      strDomain: dfCONSENT
+      strColParam: strTypeCol
+      strValParam: strTypeVal
+  - name: Consent_Map_Raw
+    inputs:
+      - dfCONSENT
+      - dfSUBJ
+    output: dfInput
+  - name: Consent_Assess
+    inputs: dfInput
+    output: lResults
+```
+
+Next, overwrite the `consent` workflow in the default Assessments Specification. This is done by reading in `consent_assessment_yaml.yaml`, and updating the `consent` list from `gsm::MakeAssessmentList()`:
+
+```
+ 
