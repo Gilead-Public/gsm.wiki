@@ -69,8 +69,7 @@ Below is a sample Assessments YAML file for the Adverse Events assessment, as we
      * `params`: Specifies parameters to be passed to AE_Assess().
        * `strMethod`: Specifies that a poisson model will be used in AE_Assess().
 
-
-
+The nested table (above) describes the Assessments YAML mapping (below). 
 
 ```
 label: Treatment-Emergent Adverse Events
@@ -101,14 +100,12 @@ workflow:
 
 Below is a sample Mappings YAML file for the Adverse Events assessment, as well as a table describing the required metadata that can be customized accordingly.
 
-| YAML Tag                   | Description                                                                            |
-|----------------------------|----------------------------------------------------------------------------------------|
-| dfInput:                   | Top-level description that specifies the name of the required input for   AE_Assess(). |
-| strIDCol: "SubjectID"      | Specifies that the ID column is named `SubjectID`.                                       |
-| strSiteCol: "SiteID"       | Specifies that the Site ID column is named `SiteID`.                                     |
-| strCountCol: "Count"       | Specifies that the Count column is named `Count`.                                        |
-| strExposureCol: "Exposure" | Specifies that the Exposure column is named `Exposure`.                                  |
-| strRateCol: "Rate"         | Specifies that the Rate column is named `Rate`.                                          |
+* `dfInput`: Top-level description that specifies the name of the required input for `AE_Assess()`
+  * `strIDCol`: Specifies that the ID column is named `SubjectID`
+  * `strSiteCol`: Specifies that the Site ID column is named `SiteID`
+  * `strCountCol`: Specifies that the Count column is named `Count`
+  * `strExposureCol`: Specifies that the Exposure column is named `Exposure`
+  * `strRateCol`: Specifies that the Rate column is named `Rate`
 
 ```
 dfInput:
@@ -123,17 +120,16 @@ dfInput:
 
 Below is a sample Specs YAML file for the Adverse Events assessment, as well as a table describing the required metadata that can be customized accordingly.
 
-| YAML Tag           | Description                                                                                                            |
-|--------------------|------------------------------------------------------------------------------------------------------------------------|
-| dfInput:           | Top-level description that specifies the name of the required input for   AE_Assess().                                 |
-| vRequired:         | Specifies required columns for dfInput in the AE_Assess() function.                                                    |
-| - "strIDCol"       | Notes that strIDCol is required. The column name for strIDCol is   specified in the Mappings YAML file.                |
-| - "strSiteCol"     | Notes that strSiteCol is required. The column name for strSiteCol is   specified in the Mappings YAML file.            |
-| - "strCountCol"    | Notes that strCountCol is required. The column name for strCountCol is   specified in the Mappings YAML file.          |
-| - "strExposureCol" | Notes that strExposureCol is required. The column name for strExposureCol   is specified in the Mappings YAML file.    |
-| - "strRateCol"     | Notes that strRateCol is required. The column name for strRateCol is   specified in the Mappings YAML file.            |
-| vUniqueCols:       | Specifies columns that must contain unique values for dfInput in the   AE_Assess() function.                           |
-| - "strIDCol"       | Notes that strIDCol must contain unique values. The column name for   strIDCol is specified in the Mappings YAML file. |
+* `dfInput`: Top-level description that specifies the name of the required input for `AE_Assess()`.
+  * `vRequired`: Specifies required columns for `dfInput` in the `AE_Assess()` function.
+    * `- "strIDCol"`: Notes that strIDCol is required. The column name for strIDCol is specified in the Mappings YAML file.
+    * `- "strSiteCol"`: Notes that strSiteCol is required. The column name for strSiteCol is specified in the Mappings YAML file.
+    * `- "strCountCol"`: Notes that strCountCol is required. The column name for strCountCol is specified in the Mappings YAML file.
+    * `- "strExposureCol"`: Notes that strExposureCol is required. The column name for strExposureCol is specified in the Mappings YAML file.
+    * `- "strRateCol"`: Notes that strRateCol is required. The column name for strRateCol is specified in the Mappings YAML file.
+  * `vUniqueCols`: Specifies columns that must contain unique values for dfInput in the `AE_Assess()` function.
+    * `- "strIDCol"`: Notes that strIDCol must contain unique values. The column name for strIDCol is specified in the Mappings YAML file.
+
 
 ```
 dfInput:
