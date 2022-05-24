@@ -4,10 +4,7 @@ Qualification for this repository is done to ensure that the package is function
 # Process
 Below is an overview of the qualification process.  While not all steps in the process will be used every time they are laid out so both new and existing qualification testers have a point of reference.
 
-## Setup
-Anyone doing qualification testing must be added to the qualification YAML file.  A new user can be added the the YAML file by using `valtools::vt_add_users_to_config()` and filling out the prompts.  This should be done for every developer that will be creating qualification tests.
-
-### Qualifying a New Assessment
+## Qualifying a New Assessment
 
 Qualification of any piece of code should begin by outlining the use cases for the code.  This should include the different ways the assessment would be run while in use.
 
