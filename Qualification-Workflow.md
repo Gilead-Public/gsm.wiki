@@ -38,10 +38,28 @@ Each test case created will have it's own document which will hold the test and 
 An example test case is shown below.  For this test case the file would be called `test_qual_T1_1.R` and would correspond to T1_1 in the speicifications:
 ```r
 test_that("the object mtcars is a dataframe",{
-test_data <- mtcars
-expect_true(is.data.frame(test_data))
+   test_data <- mtcars
+   expect_true(is.data.frame(test_data))
 }
 ```
 
 ## Qualification Report
 
+The Qualification Report is generated to document and display the code and the qualification that code has been through.  The report lives as a Qualification vignette in `{gsm}` and rendered during other workflows.  The Qualification Report is also attached to each release and included in the pkgdown site to display the qualification status of `{gsm}`.  The sections of the Qualification Report are outlined below
+
+### Session Info
+
+The `sessionInfo()` of the qualification environment is included to show what environment the tests were run in.  This is called after all necessary packages have been loaded and all setup is done, the environment should not change after this part of the report is created.
+
+### Assessment Qualification
+
+Using the specifications, test cases, and test code outlined above to show the qualification status of all Assessments currently qualified within `{gsm}`.  This will be made up of smaller sections for each assessment.  These smaller sections will include the Assessment that is being qualified, this should correspond to the function that is used for that assessment.  An overview of the Specifications is also included that has the ID, description, risk, impact, and associated test cases corresponding to each Specification.  This information is pulled from each Specification yaml file outlined above.  A Traceability Matrix is also included to show what Specifications are covered by what Test Cases.  The last part is an overview of the test cases that correspond to the Assessment.  A table is displayed to show the test case ID, description, and the pass/fail status of the test case.  
+
+### Unit Tests
+
+A summary of the unit test coverage is included in the Qualification Report to show how well the package functions are unit tested.  This is created by using `covr::package_coverage()` and then listing it out by function.
+
+
+### Pull Requests
+
+The final section of the Qualification Report is an overview of all Pull Requests since last release.  This includes the title, compare and base branches, a link to the GitHub page, requester, reviewers, date requested, and the status of the Pull Request.  While this is meant to be a comprehensive overview of the Pull Requests the release documentation should also include links to all Pull Requests included in the release.
