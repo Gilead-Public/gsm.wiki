@@ -69,7 +69,7 @@ Below is a sample Assessments YAML file for the Adverse Events assessment, as we
      * `params`: Specifies parameters to be passed to AE_Assess().
        * `strMethod`: Specifies that a poisson model will be used in AE_Assess().
 
-**The nested table (above) describes the Assessments YAML mapping (below).**
+**The nested list (above) describes the Assessments YAML mapping (below).**
 
 ```
 label: Treatment-Emergent Adverse Events
@@ -107,7 +107,7 @@ Below is a sample Mappings YAML file for the Adverse Events assessment, as well 
   * `strExposureCol`: Specifies that the Exposure column is named `Exposure`
   * `strRateCol`: Specifies that the Rate column is named `Rate`
 
-**The nested table (above) describes the Mappings YAML mapping (below).**
+**The nested list (above) describes the Mappings YAML mapping (below).**
 
 ```
 dfInput:
@@ -132,7 +132,7 @@ Below is a sample Specs YAML file for the Adverse Events assessment, as well as 
   * `vUniqueCols`: Specifies columns that must contain unique values for dfInput in the `AE_Assess()` function.
     * `- "strIDCol"`: Notes that strIDCol must contain unique values. The column name for strIDCol is specified in the Mappings YAML file.
 
-**The nested table (above) describes the Specs YAML mapping (below).**
+**The nested list (above) describes the Specs YAML mapping (below).**
 
 ```
 dfInput:
@@ -146,3 +146,55 @@ dfInput:
     - "strIDCol"
 ```
 
+### Supported Assessment Mapping
+
+In addition to the specific mappings for Adverse Events above, the {clindata} package contains a YAML mapping that is converted to a list for all supported assessments in {gsm}, as well as providing key-value pairs for required columns. 
+
+`clindata::mapping_rawplus` provides the default mapping passed to `lMapping` in the `gsm::Study_Assess` function:
+
+```r
+lMapping <- list(
+  dfSUBJ = list(
+    strIDCol = "SubjectID",
+    strSiteCol = "SiteID",
+    strTimeOnTreatmentCol = "TimeOnTreatment",
+    strTimeOnStudyCol = "TimeOnStudy",
+    strRandFlagCol = "RandFlag",
+    strRandDateCol = "RandDate",
+    strStudyCompletionFlagCol = "StudCompletion",
+    strStudyDiscontinuationReasonCol = "StudDCReason",
+    strTreatmentCompletionFlagCol = "TrtCompletion",
+    strTreatmentDiscontinuationReasonCol = "TrtDCReason"
+  ),
+  dfAE = list(
+    strIDCol = "SubjectID",
+    strTreatmentEmergentCol = "AE_TE_FLAG",
+    strTreatmentEmergentVal = TRUE,
+    strGradeCol = "AE_GRADE",
+    strSeriousCol = "AE_SERIOUS",
+    strSeriousVal = "Yes"
+  ),
+  dfPD = list(
+    strIDCol = "SubjectID",
+    strCategoryCol = "PD_CATEGORY",
+    strImportantCol = "PD_IMPORTANT_FLAG",
+    strImportantVal = "Y"
+  ),
+  dfIE = list(
+    strIDCol = "SubjectID",
+    strCategoryCol = "IE_CATEGORY",
+    strValueCol = "IE_VALUE",
+    strVersionCol = "IE_PROTOCOLVERSION",
+    vCategoryValues = c("EXCL", "INCL"),
+    vExpectedResultValues = 0:1
+  ),
+  dfCONSENT = list(
+    strIDCol = "SubjectID",
+    strTypeCol = "CONSENT_TYPE",
+    strValueCol = "CONSENT_VALUE",
+    strDateCol = "CONSENT_DATE",
+    strConsentTypeValue = "MAINCONSENT",
+    strConsentStatusValue = "Y"
+  )
+)
+```
