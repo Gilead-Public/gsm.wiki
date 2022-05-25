@@ -1,23 +1,30 @@
-# Overview
+# Qualification Workflow
+
 Qualification for this repository is done to ensure that the package is functioning as intended.  While unit tests should also be written to test the code, qualification testing is used to test that the expected behaviors are happening correctly.  Qualification is done using a set of machine-readable documents and associated functions to create a strong documentation structure as well as a cohesive qualification report.  This qualification process will be modified to add new assessments and should be updated whenever there are updates that affect the workflows tested by qualification tests.  Qualification tests are designed to provide developers with a repeatable process that is easy to update and document.
 
-# Process
-Below is an overview of the qualification process.  While not all steps in the process will be used every time they are laid out so both new and existing qualification testers have a point of reference.
+# Process Overview
 
-## Qualifying a New Assessment
+Each GSM assessment is independently qualified using **Specifications** and **Test Cases**, which are then compiled in to a **Qualification Report**. 
 
-Qualification of any piece of code should begin by outlining the use cases for the code.  This should include the different ways the assessment would be run while in use.
+- **Specifications** - the expected behaviors that are being tested. 
+- **Test cases** - testable pieces of code associated with Specifications.
+- **Qualification Report** - Summary snapshot of all qualification activity.
 
-## Specifications
-Specifications are the expected behaviors that are being tested.  These should be broad pieces of the assessment and will likely cover larger pieces of the qualification documentation whereas test cases will cover the specific pieces being tested.  Specification should be created with the aforementioned use cases in mind.
+# Specifications 
 
-### Specification Document Creation
-One specification document will be created per assessment.  This should be named with the assessment that is being qualified.  For example the qualification specification for the AE Assessment would be called "spec_AE_Assess.yaml".  For `{gsm}` this will live in the inst/qualification folder of the repository.
+Specifications should capture the most important the use cases for an assessment. One set of specifications will be created per assessment. Each assessment is likely to have several specifications, and each specification should have one or more associated test cases. 
 
-### Specification Risk Assessment
-One of the main parts of each assessment is the risk assessment.  This is done in the header section when outlining the requirements. A risk assessment has 2 parts to it, the risk severity and the impact severity.  The risk severity of the specification can be low, medium, or high and corresponds to the risk level that this specification would fail.  The impact severity can be can be low, medium, or high and corresponds to the impact that the specification failing would have.
+Each Specification should incude the following components: 
+- **Description** - describe the use case for the specification   
+- **Risk Assessment** - evaluation of risk for the the use case. Includes 2 components:
+  - **Risk Severity** - risk severity can be 'low', 'medium', or 'high' and corresponds to the risk level that this specification would fail.
+  - **Risk Impact** - The impact severity can be can be low, medium, or high and corresponds to the impact that the specification failing would have.
+- **Test Cases** - A list of test cases associated with the specification
 
-### Example
+ This should be saved using the YAML format and named for the assessment that is being qualified and saved in `inst/qualification`. 
+
+For example, the first specification from `spec_AE_Assess.yaml` is written as: 
+
 ```
 - ID: S1_1
   Description: Given correct input data an Adverse Event assessment can be done using the Poisson method
@@ -28,13 +35,14 @@ One of the main parts of each assessment is the risk assessment.  This is done i
     - T1_2
 ``` 
 
-## Test Cases
+# Test Cases
+
 Test cases take specifications and turn them into the actual testable pieces that make up the larger specification.  The test cases are built to confirm that the package meets the requirements laid out for it.  Test cases should be representative of how a user may utilize the program since that will be the most helpful to uncovering defects and supporting test automation.  Test cases are linked to the assessment as shown above.
 
-### Test Case Document Creation
-Each test case created will have it's own document which will hold the test and any code for that test.  Test code should be written in a clear and concise manner making it quick to execute and easy to review and interpret.  Test cases should also have an informative description to outline what is being tested.
+Test cases are written using the standard `testthat` workflow and saved in `tests/testthat`.
+Each test case should be saved as it's own file and named using with the convention `test_qual_{TestID}.R` where test number corresponds to the `Tests` section in the relevant specification. Note that tests can be associated with multiple specifications. Test code should be written in a clear and concise manner making it quick to execute and easy to review and interpret.  Test cases should also have an informative description to outline what is being tested.
 
-An example test case is shown below.  For this test case the file would be called `test_qual_T1_1.R` and would correspond to T1_1 in the specifications:
+An simple example test case is shown below.  For this test case the file would be called `test_qual_T1_1.R` and would correspond to T1_1 in the specifications:
 
 ```r
 test_that("the object mtcars is a dataframe", {
@@ -43,9 +51,9 @@ test_that("the object mtcars is a dataframe", {
 }
 ```
 
-## Qualification Report
+# Qualification Report
 
-The Qualification Report is generated to document and display the code and the qualification that code has been through.  The report lives as a Qualification vignette in `{gsm}` and rendered during other workflows.  The Qualification Report is also attached to each release and included in the `{pkgdown}` site to display the qualification status of `{gsm}`.  The sections of the Qualification Report are outlined below
+The Qualification Report is generated to document and display the code and the qualification that code has been through.  The report lives as a Qualification vignette in `{gsm}` and rendered during other workflows.  The Qualification Report is also attached to each release and included in the `{pkgdown}` site to display the qualification status of `{gsm}`.  The sections of the Qualification Report are outlined below.
 
 ### Session Info
 
