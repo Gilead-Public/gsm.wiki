@@ -6,8 +6,10 @@
 
 [Cookbook](Cookbook-Vignette) 
 
+[Qualification Workflows](Qualification-Workflow)
+
 **Process and Workflows**
 
 [Contributor Guidelines](https://github.com/Gilead-BioStats/gsm/blob/dev/.github/CONTRIBUTING.md)
 
-[Qualification Workflows](https://github.com/Gilead-BioStats/gsm/wiki/Qualification-Workflow)
+
