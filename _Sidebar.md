@@ -8,6 +8,6 @@
 
 [Qualification Workflows](Qualification-Workflow)
 
-[Contributor Guidelines](https://github.com/Gilead-BioStats/gsm/blob/dev/.github/CONTRIBUTING.md)
+[Contributor Guidelines](Contributor-Guidelines)
 
 
