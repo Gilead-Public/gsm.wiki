@@ -53,10 +53,13 @@
 
 ###  `dfAnalyzed`
   - Function(s) used to create table:
-    - `Analyze_Fisher`
-    - `Analyze_Identity`
-  - Inputs:
-  - Usage:
+    - `Analyze_Fisher()`
+    - `Analyze_Identity()`
+    - `Analyze_NormalApprox()`
+    - `Analyze_Poisson()`
+    - `Analyze_QTL()`
+  - Inputs: `dfTransformed`
+  - Usage: Prepare the data for `Flag_XX` by performing the specified test on the metric provided.
   - Structure:
 
   | Table    | Column Name  | Description                          | Type     | Optional  | 
@@ -71,8 +74,10 @@
 
 ### `dfBounds`
   - Function used to create table:
-  - Inputs:
-  - Usage:
+    - `Analyze_NormalApprox_PredictBounds()`
+    - `Analyze_Poisson_PredictBounds()`
+  - Inputs: `dfTransformed`
+  - Usage: Calculates predicted percentages/rates and upper- and lower-bounds across the full range of sample sizes/total exposure values for reporting.
   - Structure:
 
   | Table    | Column Name  | Description                          | Type     | Optional  | 
@@ -85,8 +90,13 @@
   
 ### `dfFlagged`
   - Function used to create table:
-  - Inputs:
-  - Usage:
+    - `Flag_Fisher()`
+    - `Flag_Identity()`
+    - `Flag_NormalApprox()`
+    - `Flag_Poisson()`
+    - `Flag_QTL()`
+  - Inputs: `dfAnalyzed`
+  - Usage: Flag a group-level metric to be reported during the reporting stage of the workflow
   - Structure:
 
   | Table    | Column Name  | Description                          | Type     | Optional  | 
@@ -96,15 +106,16 @@
   | dfFlagged | Numerator    | The calculated numerator value       | Numeric  | |
   | dfFlagged | Denominator  | The calculated denominator value     | Numeric | |
   | dfFlagged | Metric       | The calculated rate/metric value     | Numeric  | |
-  | dfFlagged | OverallMetric | The calculated rate/metric value     | Numeric  | |
-  | dfFlagged | Factor        | The calculated rate/metric value     | Numeric  | |  
-  | dfFlagged | Score        | The calculated rate/metric value     | Numeric  | |  
-  | dfFlagged | Flag        | The calculated rate/metric value     | Numeric  | |  
+  | dfFlagged | OverallMetric |      | Numeric  | |
+  | dfFlagged | Factor        |     | Numeric  | |  
+  | dfFlagged | Score        | The Statistical Score     | Numeric  | |  
+  | dfFlagged | Flag        | The ordinal Flag to be applied     | Numeric  | |  
 
 ###  `dfSummary`
   - Function used to create table:
-  - Inputs:
-  - Usage:
+    - `Summarize()`
+  - Inputs: `dfFlagged`
+  - Usage: Summarize KRI at the group level for reporting.
   - Structure:
 
   | Table    | Column Name  | Description                          | Type     | Optional  | 
