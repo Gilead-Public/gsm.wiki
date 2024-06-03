@@ -17,7 +17,8 @@
 ## Analytics Data Tables
   
 ### `dfInput`
-  - Function used to create table: `Input_Rate()`
+  - Function(s) used to create table: 
+    - `Input_Rate()`
   - Inputs: 
     - `dfSubjects`
     - `dfNumerator`
@@ -73,7 +74,7 @@
 
 
 ### `dfBounds`
-  - Function used to create table:
+  - Function(s) used to create table:
     - `Analyze_NormalApprox_PredictBounds()`
     - `Analyze_Poisson_PredictBounds()`
   - Inputs: `dfTransformed`
@@ -89,7 +90,7 @@
   | dfBounds | Metric       | The calculated rate/metric value     | Numeric  | |
   
 ### `dfFlagged`
-  - Function used to create table:
+  - Function(s) used to create table:
     - `Flag_Fisher()`
     - `Flag_Identity()`
     - `Flag_NormalApprox()`
@@ -112,7 +113,7 @@
   | dfFlagged | Flag        | The ordinal Flag to be applied     | Numeric  | |  
 
 ###  `dfSummary`
-  - Function used to create table:
+  - Function(s) used to create table:
     - `Summarize()`
   - Inputs: `dfFlagged`
   - Usage: Summarize KRI at the group level for reporting.
