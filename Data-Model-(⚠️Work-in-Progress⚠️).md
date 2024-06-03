@@ -1,21 +1,14 @@
 # Overview of Analytics data model
 
-  | Table    | Column Name  | Description                          | Type     | Optional  | 
-  |----------|--------------|--------------------------------------|----------|--|
-  | All      | GroupID      | The group ID for the metric          | Character| | |
-  | All      | GroupLevel    | The group type for the metric (e.g. "Site")    | Character| | 
-  | All      | Numerator    | The calculated numerator value       | Numeric  | |
-  | All      | Denominator  | The calculated denominator value     | Numeric | |
-  | All      | Metric       | The calculated rate/metric value     | Numeric  | |
-  | dfInput  | SubjectID    | The subject ID                       | Character| |
-  | dfAnalyzed/dfFlagged | Score        | The Statistical Score      | Numeric  | |
-  | dfFlagged | Flag         | The Flag value                      | Numeric  | |
-  | dfAnalyzed/dfFlagged | Overall Metric |       | Numeric  |* |
-  | dfAnalyzed/dfFlagged | Factor |      | Numeric  |* |
-  | dfAnalyzed/dfFlagged | Predicted Count |      | Numeric  |* |
-  | dfSummary      | MetricID     | The Metric ID                        | Character| * |
-  | dfSummary     | StudyID      | The Study ID                         | Character| * |
-  | dfSummary      | SnapshotDate | The Date of the snapshot             | Date     | * |
+KRI analytics pipeline. The pipeline is a standardized 5 step process for **Analyzing** data issues by going from participant-level `input` data to a standardized site-level `summary` of model results. The functions used in each step of the data pipeline along with the inputs and outputs data sets are described in more detail below.
+
+1. `input` data - Cross-domain participant-level input data with all needed data for KRI derivation.
+2. `transformed` data - Site-level transformed data including KRI calculation. Created by `Transform` functions. 
+3. `analyzed` data - Site-level analysis result data. Created by `Analyze` functions. 
+4. `flagged` data - Site-level analysis results with flags added. Created by passing numeric `thresholds` to a `Flag` function.
+5. `summary` data - Standardized subset the flagged data. This summary data has the same structure for all assessments and always includes both `KRI` and `Flag` values so that we can easily look at trends for any given site across multiple assessments. Created using a `Summarize` Function. 
+
+During this process, we also create `bounded` data that creates upper- and lower- bounds across the full range of exposure values. This is created in the analytics pipeline, but primarily used in the reporting pipeline.
 
 ## Analytics Data Tables
   
