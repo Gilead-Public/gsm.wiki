@@ -8,8 +8,11 @@
   | All      | Denominator  | The calculated denominator value     | Numeric | |
   | All      | Metric       | The calculated rate/metric value     | Numeric  | |
   | dfInput  | SubjectID    | The subject ID                       | Character| |
-  | dfAnalyzed/dfFlagged | Score        | The Stastical Score      | Numeric  | |
+  | dfAnalyzed/dfFlagged | Score        | The Statistical Score      | Numeric  | |
   | dfFlagged | Flag         | The Flag value                      | Numeric  | |
+  | dfAnalyzed/dfFlagged | Overall Metric |       | Numeric  |* |
+  | dfAnalyzed/dfFlagged | Factor |      | Numeric  |* |
+  | dfAnalyzed/dfFlagged | Predicted Count |      | Numeric  |* |
   | dfSummary      | MetricID     | The Metric ID                        | Character| * |
   | dfSummary     | StudyID      | The Study ID                         | Character| * |
   | dfSummary      | SnapshotDate | The Date of the snapshot             | Date     | * |
@@ -71,6 +74,9 @@
   | dfAnalyzed | Denominator  | The calculated denominator value     | Numeric | |
   | dfAnalyzed | Metric       | The calculated rate/metric value     | Numeric  | |
   | dfAnalyzed | Score        | The Statistical Score      | Numeric  | |
+  | dfAnalyzed | Overall Metric |       | Numeric  |* |
+  | dfAnalyzed | Factor |      | Numeric  |* |
+  | dfAnalyzed | Predicted Count |      | Numeric  |* |
 
 
 ### `dfBounds`
@@ -107,10 +113,11 @@
   | dfFlagged | Numerator    | The calculated numerator value       | Numeric  | |
   | dfFlagged | Denominator  | The calculated denominator value     | Numeric | |
   | dfFlagged | Metric       | The calculated rate/metric value     | Numeric  | |
-  | dfFlagged | OverallMetric |      | Numeric  | |
-  | dfFlagged | Factor        |     | Numeric  | |  
   | dfFlagged | Score        | The Statistical Score     | Numeric  | |  
   | dfFlagged | Flag        | The ordinal Flag to be applied     | Numeric  | |  
+  | dfFlagged | Overall Metric |       | Numeric  |* |
+  | dfFlagged | Factor |      | Numeric  |* |
+  | dfFlagged | Predicted Count |      | Numeric  |* |
 
 ###  `dfSummary`
   - Function(s) used to create table:
