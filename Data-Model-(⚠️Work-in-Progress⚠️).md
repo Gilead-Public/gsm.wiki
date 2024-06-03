@@ -96,7 +96,7 @@ During this process, we also create `bounded` data that creates upper- and lower
     - `Flag_Poisson()`
     - `Flag_QTL()`
   - Inputs: `dfAnalyzed`
-  - Usage: Flag a group-level metric to be reported during the reporting stage of the workflow
+  - Usage: Flag a group-level metric to be summarized via `Summarize()` and used for reporting.
   - Structure:
 
   | Table    | Column Name  | Description                          | Type     | Optional  | 
