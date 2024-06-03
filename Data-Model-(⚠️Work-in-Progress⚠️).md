@@ -1,6 +1,6 @@
 # Overview of Analytics data model
 
-KRI analytics pipeline. The pipeline is a standardized 5 step process for **Analyzing** data issues by going from participant-level `input` data to a standardized site-level `summary` of model results. The functions used in each step of the data pipeline along with the inputs and outputs data sets are described in more detail below.
+The KRI analytics pipeline is a standardized process for **Analyzing** data issues by going from participant-level `input` data to a standardized site-level `summary` of model results. The functions used in each step of the data pipeline along with the inputs and outputs data sets are described in more detail below.
 
 1. `input` data - Cross-domain participant-level input data with all needed data for KRI derivation.
 2. `transformed` data - Site-level transformed data including KRI calculation. Created by `Transform` functions. 
