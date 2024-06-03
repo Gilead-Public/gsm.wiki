@@ -87,6 +87,9 @@ During this process, we also create `bounded` data that creates upper- and lower
   | dfBounds | LogDenominator  | The calculated log denominator value     | Numeric | |
   | dfBounds | Numerator    | The calculated numerator value       | Numeric  | |
   | dfBounds | Metric       | The calculated rate/metric value     | Numeric  | |
+  | dfBounds | MetricID     | The Metric ID                        | Character| * |
+  | dfBounds | StudyID      | The Study ID                         | Character| * |
+  | dfBounds | SnapshotDate | The Date of the snapshot             | Date     | * |
   
 ### `dfFlagged`
   - Function(s) used to create table:
