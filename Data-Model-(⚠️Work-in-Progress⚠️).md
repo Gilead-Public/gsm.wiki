@@ -147,7 +147,7 @@ During this process, we also create `bounded` data that creates upper- and lower
 
   | Table    | Column Name  | Description                          | Type     | Optional  |  rbm-viz Column Name |
   |----------|--------------|--------------------------------------|----------|--|-----------|
-  | dfSummary      | GroupID      | The group ID for the metric          | Character| | | groupid |
+  | dfSummary      | GroupID      | The group ID for the metric          | Character| | groupid |
   | dfSummary      | GroupLevel   | The group type for the metric (e.g. "Site")    | Character| | grouplevel |
   | dfSummary      | Numerator    | The calculated numerator value       | Numeric  | | numerator |
   | dfSummary      | Denominator  | The calculated denominator value     | Numeric | | denominator |
@@ -166,7 +166,7 @@ During this process, we also create `bounded` data that creates upper- and lower
 
   | Table    | Column Name  | Description                          | Type     | Optional  |   rbm-viz Column Name |
   |----------|--------------|--------------------------------------|----------|--|----------|
-  | dfBounds | Threshold    | The number of standard deviations that the upper and lower bounds are based on   | Numeric| | | threshold |
+  | dfBounds | Threshold    | The number of standard deviations that the upper and lower bounds are based on   | Numeric| | threshold |
   | dfBounds | Denominator  | The calculated denominator value     | Numeric | | denominator |
   | dfBounds | LogDenominator  | The calculated log denominator value     | Numeric | | logdenominator |
   | dfBounds | Numerator    | The calculated numerator value       | Numeric  | | numerator |
@@ -209,25 +209,25 @@ During this process, we also create `bounded` data that creates upper- and lower
 | dfStudy| protocol_row_id       | Protocol row ID                   | Character | |
 | dfStudy| StudyID               | Unique Study ID                   | Character| |
 | dfStudy| protocol_title        | Protocol Title                    | Character| |
-| dfStudy| nickname              | Principal Investigator Number     | Character| |
+| dfStudy| nickname              | Protocol Nickname  | Character| |
 | dfStudy| protocol_type         | Protocol Type                     | Character| |
-| dfStudy| phase                 | Principal Investigator Last Name  | Character| |
-| dfStudy| num_plan_site         | Principal Investigator First Name | Character| |
-| dfStudy| num_site_actl         | Site Status                       | Character | |
-| dfStudy| est_fpfv              | Is site a satellite location      | Date   | |
-| dfStudy| act_fpfv              | Is site a satellite location      | Date   | |
-| dfStudy| est_lplv              | Is site a satellite location      | Date   | |
-| dfStudy| act_lplv              | Is site a satellite location      | Date   | |
-| dfStudy| est_lpfv              | Is site a satellite location      | Date   | |
-| dfStudy| act_lpfv              | Is site a satellite location      | Date   | |
-| dfStudy| status                |                                   | Character| |
-| dfStudy| num_plan_subj         | Date that Site became active      | Numeric | |
-| dfStudy| num_enrolled_subj_m   | Site City                         | Numeric | |
-| dfStudy| protocol_indication   | Site State                        | Character| |
-| dfStudy| product               | Site Country                      | Character| |
-| dfStudy| therapeutic_area      | Site City                         | Character| |
-| dfStudy| protocol_product_number| Site State                       | Numeric | |
-| dfStudy| x_rbm_flg             | Site Country                      | Character| |
+| dfStudy| phase                 | Study phase  | Character| |
+| dfStudy| num_plan_site         | Number of planned sites in the study | Character| |
+| dfStudy| num_site_actl         | Number of active sites in the study | Character | |
+| dfStudy| est_fpfv              | Estimated first patient first visit      | Date   | |
+| dfStudy| act_fpfv              | Actual first patient first visit      | Date   | |
+| dfStudy| est_lplv              | Estimated last patient last visit     | Date   | |
+| dfStudy| act_lplv              | Actual last patient last visit       | Date   | |
+| dfStudy| est_lpfv              | Estimated last patient first visit     | Date   | |
+| dfStudy| act_lpfv              | Actual last patient first visit       | Date   | |
+| dfStudy| status                | Study Status                       | Character| |
+| dfStudy| num_plan_subj         | Number of planned subjects in study      | Numeric | |
+| dfStudy| num_enrolled_subj_m   | Number of enrolled subjects in study | Numeric | |
+| dfStudy| protocol_indication   | Protocol Indication                        | Character| |
+| dfStudy| product               | Product                      | Character| |
+| dfStudy| therapeutic_area      | Therapeutic Area                 | Character| |
+| dfStudy| protocol_product_number| Protocol Product Number                      | Numeric | |
+| dfStudy| x_rbm_flg             | Is RBM Flagged                      | Character| |
 
 ###  `dfMetrics`
   - Function used to create table:
@@ -237,14 +237,13 @@ During this process, we also create `bounded` data that creates upper- and lower
 
   | Table    | Column Name  | Description                          | Type     | Optional  | rbm-viz Column Name |
   |----------|--------------|--------------------------------------|----------|--| -------------- |
-  | dfMetrics| file         | The group ID for the metric          | Character| | |  |
-  | dfMetrics| MetricID     | The group type for the metric (e.g. "Site")    | Character| |  |
-  | dfMetrics| group        | The calculated numerator value       | Character| |  |
-  | dfMetrics| abbreviation | The calculated denominator value     | Character| |  |
-  | dfMetrics| metric       | The calculated rate/metric value     | Character| |  |
-  | dfMetrics| numerator    | The group ID for the metric          | Character| | |  |
-  | dfMetrics| denominator  | The group type for the metric (e.g. "Site")    | Character| |  |
-  | dfMetrics| group        | The calculated numerator value       | Character| |  |
-  | dfMetrics| model        | The calculated denominator value     | Character| |  |
-  | dfMetrics| score        | The calculated rate/metric value     | Character| |  |
-  | dfMetrics| vThreshold   | The calculated rate/metric value     | Character| |  |
+  | dfMetrics| file         | The yaml file for workflow          | Character| | file          | 
+  | dfMetrics| MetricID     | ID for the Metric   | Character| | metricid |
+  | dfMetrics| group        | The group type for the metric (e.g. "Site")      | Character| | group |
+  | dfMetrics| abbreviation | Abbreviation for the metric   | Character| | abbreviations |
+  | dfMetrics| metric       | Name of the metric    | Character| | metric |
+  | dfMetrics| numerator    | Data source for the Numerator          | Character| |numerator      |
+  | dfMetrics| denominator  | Data source for the Denominator | Character| | denominator   |
+  | dfMetrics| model        | Model used to calculate metric     | Character| | model         |
+  | dfMetrics| score        | Type of Score reported      | Character| | score         |
+  | dfMetrics| vThreshold   | Thresholds to be used for bounds and flags     | Character| | vthreshold    |
