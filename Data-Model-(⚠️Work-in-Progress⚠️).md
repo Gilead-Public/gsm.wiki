@@ -130,7 +130,7 @@ During this process, we also create `bounded` data that creates upper- and lower
   | dfSummary      | Denominator  | The calculated denominator value     | Numeric | |
   | dfSummary      | Metric       | The calculated rate/metric value     | Numeric  | |
   | dfSummary      | MetricID     | The Metric ID                        | Character| * |
-  | dfSummary     | StudyID      | The Study ID                         | Character| * |
+  | dfSummary      | StudyID      | The Study ID                         | Character| * |
   | dfSummary      | SnapshotDate | The Date of the snapshot             | Date     | * |
 
 # Overview of Reporting data model
@@ -138,28 +138,65 @@ During this process, we also create `bounded` data that creates upper- and lower
 
 ## Reporting Data Tables
   
+###  `dfSummary`
+  - Function(s) used to create table:
+    - `Summarize()`
+  - Inputs: `dfFlagged`
+  - Usage: Summarize KRI at the group level for reporting.
+  - Structure:
+
+  | Table    | Column Name  | Description                          | Type     | Optional  |  rbm-viz Column Name |
+  |----------|--------------|--------------------------------------|----------|--|-----------|
+  | dfSummary      | GroupID      | The group ID for the metric          | Character| | | groupid |
+  | dfSummary      | GroupLevel   | The group type for the metric (e.g. "Site")    | Character| | grouplevel |
+  | dfSummary      | Numerator    | The calculated numerator value       | Numeric  | | numerator |
+  | dfSummary      | Denominator  | The calculated denominator value     | Numeric | | denominator |
+  | dfSummary      | Metric       | The calculated rate/metric value     | Numeric  | | metric |
+  | dfSummary      | MetricID     | The Metric ID                        | Character| * | metricid |
+  | dfSummary      | StudyID      | The Study ID                         | Character| * | studyid |
+  | dfSummary      | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
+
+### `dfBounds`
+  - Function(s) used to create table:
+    - `Analyze_NormalApprox_PredictBounds()`
+    - `Analyze_Poisson_PredictBounds()`
+  - Inputs: `dfTransformed`
+  - Usage: Calculates predicted percentages/rates and upper- and lower-bounds across the full range of sample sizes/total exposure values for reporting.
+  - Structure:
+
+  | Table    | Column Name  | Description                          | Type     | Optional  |   rbm-viz Column Name |
+  |----------|--------------|--------------------------------------|----------|--|----------|
+  | dfBounds | Threshold    | The number of standard deviations that the upper and lower bounds are based on   | Numeric| | | threshold |
+  | dfBounds | Denominator  | The calculated denominator value     | Numeric | | denominator |
+  | dfBounds | LogDenominator  | The calculated log denominator value     | Numeric | | logdenominator |
+  | dfBounds | Numerator    | The calculated numerator value       | Numeric  | | numerator |
+  | dfBounds | Metric       | The calculated rate/metric value     | Numeric  | | metric |
+  | dfBounds | MetricID     | The Metric ID                        | Character| * | metricid |
+  | dfBounds | StudyID      | The Study ID                         | Character| * | studyid |
+  | dfBounds | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
+
 ###  `dfSite`
   - Function used to create table:
   - Inputs:
   - Usage:
   - Structure:
 
-| Table       | Column                | Description                       |Type      | Optional  |
-|-------------|-----------------------|-----------------------------------|----------|-----------|
-| dfSite | protocol_row_id       | Protocol row ID                   | Character | |
-| dfSite | SiteID                | Unique Site ID                    | Character| |
-| dfSite | site_row_id           | Site row ID                       | Character| |
-| dfSite | protocol              | Protocol ID                       | Character| |
-| dfSite | pi_number             | Principal Investigator Number     | Character| |
-| dfSite | pi_last_name          | Principal Investigator Last Name  | Character| |
-| dfSite | pi_first_name         | Principal Investigator First Name | Character| |
-| dfSite | site_status           | Site Status                       | Character | |
-| dfSite | is_satellite          | Is site a satellite location      | Character| |
-| dfSite | account               |                                   | Character| |
-| dfSite | site_active_dt        | Date that Site became active      | Character| |
-| dfSite | city                  | Site City                         | Character| |
-| dfSite | state                 | Site State                        | Character| |
-| dfSite | country               | Site Country                      | Character| |
+| Table       | Column                | Description                       |Type      | Optional  |   rbm-viz Column Name |
+|-------------|-----------------------|-----------------------------------|----------|-----------|-----------|
+| dfSite | protocol_row_id       | Protocol row ID                   | Character | |protocol_row_id  | 
+| dfSite | SiteID                | Unique Site ID                    | Character| | site_id  |
+| dfSite | site_row_id           | Site row ID                       | Character| | site_row_id  |
+| dfSite | protocol              | Protocol ID                       | Character| | protocol  |
+| dfSite | pi_number             | Principal Investigator Number     | Character| | pi_number |
+| dfSite | pi_last_name          | Principal Investigator Last Name  | Character| | pi_last_name|
+| dfSite | pi_first_name         | Principal Investigator First Name | Character| | pi_first_name |
+| dfSite | site_status           | Site Status                       | Character | | site_status |
+| dfSite | is_satellite          | Is site a satellite location      | Character| | is_satellite  |
+| dfSite | account               |                                   | Character| | account   |
+| dfSite | site_active_dt        | Date that Site became active      | Character| | site_active_dt |
+| dfSite | city                  | Site City                         | Character| | city |
+| dfSite | state                 | Site State                        | Character| | state  |
+| dfSite | country               | Site Country                      | Character| | country |
 
 ###  `dfStudy`
   - Function used to create table:
@@ -167,13 +204,30 @@ During this process, we also create `bounded` data that creates upper- and lower
   - Usage:
   - Structure:
 
-  | Table    | Column Name  | Description                          | Type     | Optional  | 
-  |----------|--------------|--------------------------------------|----------|--|
-  | dfInput  | GroupID      | The group ID for the metric          | Character| | |
-  | dfInput  | GroupLevel   | The group type for the metric (e.g. "Site")    | Character| | 
-  | dfInput  | Numerator    | The calculated numerator value       | Numeric  | |
-  | dfInput  | Denominator  | The calculated denominator value     | Numeric | |
-  | dfInput  | Metric       | The calculated rate/metric value     | Numeric  | |
+| Table       | Column                | Description                       |Type      | Optional  |
+|-------------|-----------------------|-----------------------------------|----------|-----------|
+| dfStudy| protocol_row_id       | Protocol row ID                   | Character | |
+| dfStudy| StudyID               | Unique Study ID                   | Character| |
+| dfStudy| protocol_title        | Protocol Title                    | Character| |
+| dfStudy| nickname              | Principal Investigator Number     | Character| |
+| dfStudy| protocol_type         | Protocol Type                     | Character| |
+| dfStudy| phase                 | Principal Investigator Last Name  | Character| |
+| dfStudy| num_plan_site         | Principal Investigator First Name | Character| |
+| dfStudy| num_site_actl         | Site Status                       | Character | |
+| dfStudy| est_fpfv              | Is site a satellite location      | Date   | |
+| dfStudy| act_fpfv              | Is site a satellite location      | Date   | |
+| dfStudy| est_lplv              | Is site a satellite location      | Date   | |
+| dfStudy| act_lplv              | Is site a satellite location      | Date   | |
+| dfStudy| est_lpfv              | Is site a satellite location      | Date   | |
+| dfStudy| act_lpfv              | Is site a satellite location      | Date   | |
+| dfStudy| status                |                                   | Character| |
+| dfStudy| num_plan_subj         | Date that Site became active      | Numeric | |
+| dfStudy| num_enrolled_subj_m   | Site City                         | Numeric | |
+| dfStudy| protocol_indication   | Site State                        | Character| |
+| dfStudy| product               | Site Country                      | Character| |
+| dfStudy| therapeutic_area      | Site City                         | Character| |
+| dfStudy| protocol_product_number| Site State                       | Numeric | |
+| dfStudy| x_rbm_flg             | Site Country                      | Character| |
 
 ###  `dfMetrics`
   - Function used to create table:
@@ -181,10 +235,16 @@ During this process, we also create `bounded` data that creates upper- and lower
   - Usage:
   - Structure:
 
-  | Table    | Column Name  | Description                          | Type     | Optional  | 
-  |----------|--------------|--------------------------------------|----------|--|
-  | dfInput  | GroupID      | The group ID for the metric          | Character| | |
-  | dfInput  | GroupLevel   | The group type for the metric (e.g. "Site")    | Character| | 
-  | dfInput  | Numerator    | The calculated numerator value       | Numeric  | |
-  | dfInput  | Denominator  | The calculated denominator value     | Numeric | |
-  | dfInput  | Metric       | The calculated rate/metric value     | Numeric  | |
+  | Table    | Column Name  | Description                          | Type     | Optional  | rbm-viz Column Name |
+  |----------|--------------|--------------------------------------|----------|--| -------------- |
+  | dfMetrics| file         | The group ID for the metric          | Character| | |  |
+  | dfMetrics| MetricID     | The group type for the metric (e.g. "Site")    | Character| |  |
+  | dfMetrics| group        | The calculated numerator value       | Character| |  |
+  | dfMetrics| abbreviation | The calculated denominator value     | Character| |  |
+  | dfMetrics| metric       | The calculated rate/metric value     | Character| |  |
+  | dfMetrics| numerator    | The group ID for the metric          | Character| | |  |
+  | dfMetrics| denominator  | The group type for the metric (e.g. "Site")    | Character| |  |
+  | dfMetrics| group        | The calculated numerator value       | Character| |  |
+  | dfMetrics| model        | The calculated denominator value     | Character| |  |
+  | dfMetrics| score        | The calculated rate/metric value     | Character| |  |
+  | dfMetrics| vThreshold   | The calculated rate/metric value     | Character| |  |
