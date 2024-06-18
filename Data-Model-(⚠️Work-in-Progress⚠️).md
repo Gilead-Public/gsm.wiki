@@ -152,7 +152,7 @@ During this process, we also create `bounded` data that creates upper- and lower
   | dfSummary      | Numerator    | The calculated numerator value       | Numeric  | | numerator |
   | dfSummary      | Denominator  | The calculated denominator value     | Numeric | | denominator |
   | dfSummary      | Metric       | The calculated rate/metric value     | Numeric  | | metric |
-  | dfSummary      | MetricID     | The Metric ID                        | Character| * | metricid |
+  | dfSummary      | MetricID     | The Metric ID                        | Character| * | workflowid |
   | dfSummary      | StudyID      | The Study ID                         | Character| * | studyid |
   | dfSummary      | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
 
@@ -171,7 +171,7 @@ During this process, we also create `bounded` data that creates upper- and lower
   | dfBounds | LogDenominator  | The calculated log denominator value     | Numeric | | logdenominator |
   | dfBounds | Numerator    | The calculated numerator value       | Numeric  | | numerator |
   | dfBounds | Metric       | The calculated rate/metric value     | Numeric  | | metric |
-  | dfBounds | MetricID     | The Metric ID                        | Character| * | metricid |
+  | dfBounds | MetricID     | The Metric ID                        | Character| * | workflowid |
   | dfBounds | StudyID      | The Study ID                         | Character| * | studyid |
   | dfBounds | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
 
@@ -238,7 +238,7 @@ During this process, we also create `bounded` data that creates upper- and lower
   | Table    | Column Name  | Description                          | Type     | Optional  | rbm-viz Column Name |
   |----------|--------------|--------------------------------------|----------|--| -------------- |
   | dfMetrics| file         | The yaml file for workflow          | Character| | file          | 
-  | dfMetrics| MetricID     | ID for the Metric   | Character| | metricid |
+  | dfMetrics| MetricID     | ID for the Metric   | Character| | workflowid |
   | dfMetrics| group        | The group type for the metric (e.g. "Site")      | Character| | group |
   | dfMetrics| abbreviation | Abbreviation for the metric   | Character| | abbreviations |
   | dfMetrics| metric       | Name of the metric    | Character| | metric |
