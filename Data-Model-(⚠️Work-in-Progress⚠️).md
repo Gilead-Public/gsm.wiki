@@ -148,10 +148,12 @@ During this process, we also create `bounded` data that creates upper- and lower
   | Table    | Column Name  | Description                          | Type     | Optional  |  rbm-viz Column Name |
   |----------|--------------|--------------------------------------|----------|--|-----------|
   | dfSummary      | GroupID      | The group ID for the metric          | Character| | groupid |
-  | dfSummary      | GroupLevel   | The group type for the metric (e.g. "Site")    | Character| | grouplevel |
+  | dfSummary      | GroupLevel   | The group type for the metric (e.g. "Site")    | Character| | - |
   | dfSummary      | Numerator    | The calculated numerator value       | Numeric  | | numerator |
   | dfSummary      | Denominator  | The calculated denominator value     | Numeric | | denominator |
   | dfSummary      | Metric       | The calculated rate/metric value     | Numeric  | | metric |
+  | dfSummary      | Score        | The calculated metric score          | Numeric  | | score |
+  | dfSummary      | Flag         | The calculated flag                  | Numeric  | | flag |
   | dfSummary      | MetricID     | The Metric ID                        | Character| * | workflowid |
   | dfSummary      | StudyID      | The Study ID                         | Character| * | studyid |
   | dfSummary      | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
@@ -168,9 +170,9 @@ During this process, we also create `bounded` data that creates upper- and lower
   |----------|--------------|--------------------------------------|----------|--|----------|
   | dfBounds | Threshold    | The number of standard deviations that the upper and lower bounds are based on   | Numeric| | threshold |
   | dfBounds | Denominator  | The calculated denominator value     | Numeric | | denominator |
-  | dfBounds | LogDenominator  | The calculated log denominator value     | Numeric | | logdenominator |
+  | dfBounds | LogDenominator  | The calculated log denominator value     | Numeric | | log_denominator |
   | dfBounds | Numerator    | The calculated numerator value       | Numeric  | | numerator |
-  | dfBounds | Metric       | The calculated rate/metric value     | Numeric  | | metric |
+  | dfBounds | Metric       | The calculated rate/metric value     | Numeric  | | - |
   | dfBounds | MetricID     | The Metric ID                        | Character| * | workflowid |
   | dfBounds | StudyID      | The Study ID                         | Character| * | studyid |
   | dfBounds | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
