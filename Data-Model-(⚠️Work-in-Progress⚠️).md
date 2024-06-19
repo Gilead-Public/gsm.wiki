@@ -239,13 +239,13 @@ During this process, we also create `bounded` data that creates upper- and lower
 
   | Table    | Column Name  | Description                          | Type     | Optional  | rbm-viz Column Name |
   |----------|--------------|--------------------------------------|----------|--| -------------- |
-  | dfMetrics| file         | The yaml file for workflow          | Character| | file          | 
+  | dfMetrics| File         | The yaml file for workflow          | Character| | file          | 
   | dfMetrics| MetricID     | ID for the Metric   | Character| | workflowid |
-  | dfMetrics| group        | The group type for the metric (e.g. "Site")      | Character| | group |
-  | dfMetrics| abbreviation | Abbreviation for the metric   | Character| | abbreviations |
-  | dfMetrics| metric       | Name of the metric    | Character| | metric |
-  | dfMetrics| numerator    | Data source for the Numerator          | Character| |numerator      |
-  | dfMetrics| denominator  | Data source for the Denominator | Character| | denominator   |
-  | dfMetrics| model        | Model used to calculate metric     | Character| | model         |
-  | dfMetrics| score        | Type of Score reported      | Character| | score         |
+  | dfMetrics| Group        | The group type for the metric (e.g. "Site")      | Character| | group |
+  | dfMetrics| Abbreviation | Abbreviation for the metric   | Character| | abbreviations |
+  | dfMetrics| Metric       | Name of the metric    | Character| | metric |
+  | dfMetrics| Numerator    | Data source for the Numerator          | Character| |numerator      |
+  | dfMetrics| Denominator  | Data source for the Denominator | Character| | denominator   |
+  | dfMetrics| Model        | Model used to calculate metric     | Character| | model         |
+  | dfMetrics| Score        | Type of Score reported      | Character| | score         |
   | dfMetrics| vThreshold   | Thresholds to be used for bounds and flags     | Character| | vthreshold    |
