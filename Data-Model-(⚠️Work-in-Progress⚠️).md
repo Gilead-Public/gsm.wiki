@@ -190,8 +190,8 @@ During this process, we also create `bounded` data that creates upper- and lower
 | dfGroups | SnapshotDate             | Snapshot Date                     | Character | |
 | dfGroups | GroupID                  | Unique Group ID                   | Character| | 
 | dfGroups | GroupLevel               | Group Level (e.g. Site, Country)  | Character| |
-| dfGroups | Param                    | Principal Investigator Number     | Character| | 
-| dfGroups | Value                    | Principal Investigator Number     | Character| | 
+| dfGroups | Param                    | Parameter Name (e.g. "Status")  | Character| | 
+| dfGroups | Value                    | Parameter Value (e.g. "Active")        | Character| | 
 
 Required `Param` by `GroupLevel`
 
