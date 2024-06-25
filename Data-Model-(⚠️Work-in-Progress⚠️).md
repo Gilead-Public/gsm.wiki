@@ -178,76 +178,39 @@ During this process, we also create `bounded` data that creates upper- and lower
   | dfBounds | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
 
 ###  `dfGroups`
-  - Function used to create table:
-  - Inputs:
-  - Usage:
-  - Structure:
+  - Workflow used to create table: `GroupMeta`
+  - Inputs: CTMS site, study and country data
+  - Usage: Group-level metadata dictionary.
+  - Structure: Long data frame, with certain `Param` required for given `GroupLevel`
 
-| Table       | Column                | Description                       |Type      | Optional  |   Gilda Column Name |
-|-------------|-----------------------|-----------------------------------|----------|-----------|-----------|
-| dfGroups | ProtocolID               | Protocol row ID                   | Character | |protocol_row_id  | 
-| dfGroups | GroupID                  | Unique Group ID                   | Character| | site_id  |
-| dfGroups | GroupLevel               | Group Level (e.g. Site, Country)  | Character| | NA  |
-| dfGroups | Enrollment               | Principal Investigator Number     | Character| | NA |
-| dfGroups | Status                   | Group Status                      | Character| | site_status |
-| dfGroups | Details                  | Key: Value pairs for additional site information  | Character| |NA |
 
-Detail columns with labels provided in KRI report (others will be shown labeled using column name):
-* "StudyID",
-*         "protocol_title",
-*         "nickname",
-*         "site_summary",
-*         "participant_summary",
-*         "status",
-*         "product",
-*         "phase",
-*         "therapeutic_area",
-*         "protocol_indication",
-*         "protocol_type",
-*         "protocol_row_id",
-*         "protocol_product_number",
-*         "est_fpfv",
-*         "est_lpfv",
-*         "est_lplv"
-###  `dfStudy`
-  - Workflows used to create table: 
-  - Inputs: 
-  - Usage:
-  - Structure:
-
-| Table       | Column                | Description                       |Type      | Optional  |
+| Table       | Column                | Description                       |Type      | Optional  |  
 |-------------|-----------------------|-----------------------------------|----------|-----------|
-| dfStudy| StudyID                    | Unique Study ID                   | Character|  protocol_row_id|
-| dfStudy| SnapshotDate               | Snapshot Date       | Date| NA |
-| dfStudy| EnrolledParticipants       | # of Enrolled Participants        | Numeric | NA |
-| dfStudy| EnrolledSites              | # of active sites                 | Numeric| NA |
-| dfStudy| PlannedParticipants        | # of Planned Participants        | Numeric| NA |
-| dfStudy| PlannedSites               | # of Planned Sites        | Numeric| NA |
-| dfStudy| PlannedSites               | # of Planned Sites        | Numeric| NA |
+| dfGroups | ProtocolID               | Protocol ID                       | Character | |
+| dfGroups | SnapshotDate             | Snapshot Date                     | Character | |
+| dfGroups | GroupID                  | Unique Group ID                   | Character| | 
+| dfGroups | GroupLevel               | Group Level (e.g. Site, Country)  | Character| |
+| dfGroups | Param                    | Principal Investigator Number     | Character| | 
+| dfGroups | Value                    | Principal Investigator Number     | Character| | 
 
+Required `Param` by `GroupLevel`
 
+| GroupLevel  | Param                | Description                       |Value Type      |
+|-------------|----------------------|-----------------------------------|----------|
+| Study       | Status               | Study Status                      | Character| 
+| Study       | EnrolledParticipants       | # of Enrolled Participants        | Numeric | 
+| Study       | EnrolledSites              | # of active sites                 | Numeric| 
+| Study       | PlannedParticipants        | # of Planned Participants        | Numeric| 
+| Study       | PlannedSites               | # of Planned Sites        | Numeric| 
+| Site       | EnrolledParticipants       | # of Enrolled Participants        | Numeric | 
+| Site       | PlannedParticipants        | # of Planned Participants        | Numeric| 
+| Site       | Status       | Site Status       | Character | 
+| Site       | InvestigatorName       | Investigator name        | Character | 
+| Site       | City        | City       | Character| 
+| Site       | State       | State      | Character | 
+| Site       | Country       | Country       | Character | 
+| Country       | EnrolledParticipants       | # of Enrolled Participants        | Numeric | 
 
-| dfStudy| protocol_row_id       | Protocol row ID                   | Character | |
-| dfStudy| protocol_title        | Protocol Title                    | Character| |
-| dfStudy| nickname              | Protocol Nickname  | Character| |
-| dfStudy| protocol_type         | Protocol Type                     | Character| |
-| dfStudy| phase                 | Study phase  | Character| |
-| dfStudy| num_plan_site         | Number of planned sites in the study | Character| |
-| dfStudy| num_site_actl         | Number of active sites in the study | Character | |
-| dfStudy| est_fpfv              | Estimated first patient first visit      | Date   | |
-| dfStudy| act_fpfv              | Actual first patient first visit      | Date   | |
-| dfStudy| est_lplv              | Estimated last patient last visit     | Date   | |
-| dfStudy| act_lplv              | Actual last patient last visit       | Date   | |
-| dfStudy| est_lpfv              | Estimated last patient first visit     | Date   | |
-| dfStudy| act_lpfv              | Actual last patient first visit       | Date   | |
-| dfStudy| status                | Study Status                       | Character| |
-| dfStudy| num_plan_subj         | Number of planned subjects in study      | Numeric | |
-| dfStudy| num_enrolled_subj_m   | Number of enrolled subjects in study | Numeric | |
-| dfStudy| protocol_indication   | Protocol Indication                        | Character| |
-| dfStudy| product               | Product                      | Character| |
-| dfStudy| therapeutic_area      | Therapeutic Area                 | Character| |
-| dfStudy| protocol_product_number| Protocol Product Number                      | Numeric | |
-| dfStudy| x_rbm_flg             | Is RBM Flagged                      | Character| |
 
 ###  `dfMetrics`
   - Function used to create table:
@@ -266,7 +229,7 @@ Detail columns with labels provided in KRI report (others will be shown labeled 
   | dfMetrics| Denominator  | Data source for the Denominator | Character| | denominator   |
   | dfMetrics| Model        | Model used to calculate metric     | Character| | model         |
   | dfMetrics| Score        | Type of Score reported      | Character| | score         |
-  | dfMetrics| vThreshold   | Thresholds to be used for bounds and flags     | Character| | vthreshold    |
+  | dfMetrics| strThreshold   | Thresholds to be used for bounds and flags     | Character| | vthreshold    |
 
 
 # Previous Versions
