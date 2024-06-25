@@ -1,6 +1,7 @@
 # Overview 
 
-![GSM Data Model](https://github.com/Gilead-BioStats/gsm/assets/3680095/04dbdd9c-1e58-4bc9-a9f9-639d35673dc8)
+![image](https://github.com/Gilead-BioStats/gsm/assets/3680095/f097ea59-3c02-4c80-bc49-a9b54a14c330)
+
 
 # Analytics data model
 
