@@ -1,4 +1,8 @@
-# Overview of Analytics data model
+# Overview 
+
+![GSM Data Model](https://github.com/Gilead-BioStats/gsm/assets/3680095/04dbdd9c-1e58-4bc9-a9f9-639d35673dc8)
+
+# Analytics data model
 
 The KRI analytics pipeline is a standardized process for **Analyzing** data issues by going from participant-level `input` data to a standardized site-level `summary` of model results. The data sets used in each step of the data pipeline are described in detail below.
 
