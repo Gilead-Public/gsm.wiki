@@ -140,7 +140,6 @@ During this process, we also create `bounded` data that creates upper- and lower
 
 # Overview of Reporting data model
   
-
 ## Reporting Data Tables
   
 ###  `dfSummary`
@@ -198,19 +197,20 @@ During this process, we also create `bounded` data that creates upper- and lower
 | dfGroups | Param                    | Parameter Name (e.g. "Status")  | Character| | 
 | dfGroups | Value                    | Parameter Value (e.g. "Active")        | Character| | 
 
-Required `Param` by `GroupLevel`
+Expected `Param` by `GroupLevel` for use in gsm reporting. Fine to add other Param values as needed. 
 
 | GroupLevel  | Param                | Description                       |Value Type      |
 |-------------|----------------------|-----------------------------------|----------|
 | Study       | Status               | Study Status                      | Character| 
-| Study       | EnrolledParticipants       | # of Enrolled Participants        | Numeric | 
-| Study       | EnrolledSites              | # of active sites                 | Numeric| 
-| Study       | PlannedParticipants        | # of Planned Participants        | Numeric| 
-| Study       | PlannedSites               | # of Planned Sites        | Numeric| 
-| Site       | EnrolledParticipants       | # of Enrolled Participants        | Numeric | 
-| Site       | PlannedParticipants        | # of Planned Participants        | Numeric| 
+| Study       | Title       | Protocol Title       | Numeric | 
+| Study       | ParticipantCount       | # of Enrolled Participants        | Numeric | 
+| Study       | SiteCount              | # of Activated Sites                 | Numeric| 
+| Study       | ParticipantsPlanned        | # of Planned Participants        | Numeric| 
+| Study       | SitesPlanned               | # of Planned Sites        | Numeric| 
+| Site       | ParticipantCount       | # of Enrolled Participants        | Numeric | 
 | Site       | Status       | Site Status       | Character | 
-| Site       | InvestigatorName       | Investigator name        | Character | 
+| Site       | InvestigatorFirstName       | Investigator First name        | Character | 
+| Site       | InvestigatorLastName       | Investigator Last name        | Character | 
 | Site       | City        | City       | Character| 
 | Site       | State       | State      | Character | 
 | Site       | Country       | Country       | Character | 
