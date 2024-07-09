@@ -180,21 +180,21 @@ During this process, we also create `bounded` data that creates upper- and lower
   | dfBounds | StudyID      | The Study ID                         | Character| * | studyid |
   | dfBounds | SnapshotDate | The Date of the snapshot             | Date     | * | snapshot_date |
 
-###  `dfGroups`
+###  `dfMeta`
   - Workflow used to create table: `GroupMeta`
   - Inputs: CTMS site, study and country data
-  - Usage: Group-level metadata dictionary.
-  - Structure: Long data frame, with certain `Param` required for given `GroupLevel`
+  - Usage: Group metadata
+  - Structure: `dfMeta` is a Long data frame, with one record per parameter per group; certain `Param` values are expected for given `GroupLevel`s. `dfGroups` is a wide version of dfMeta with one row per `GroupLevel`
 
 
 | Table       | Column                | Description                       |Type      | Optional  |  
 |-------------|-----------------------|-----------------------------------|----------|-----------|
-| dfGroups | ProtocolID               | Protocol ID                       | Character | |
-| dfGroups | SnapshotDate             | Snapshot Date                     | Character | |
-| dfGroups | GroupID                  | Unique Group ID                   | Character| | 
-| dfGroups | GroupLevel               | Group Level (e.g. Site, Country)  | Character| |
-| dfGroups | Param                    | Parameter Name (e.g. "Status")  | Character| | 
-| dfGroups | Value                    | Parameter Value (e.g. "Active")        | Character| | 
+| dfMeta | ProtocolID               | Protocol ID                       | Character | |
+| dfMeta | SnapshotDate             | Snapshot Date                     | Character | |
+| dfMeta | GroupID                  | Unique Group ID                   | Character| | 
+| dfMeta | GroupLevel               | Group Level (e.g. Site, Country)  | Character| |
+| dfMeta | Param                    | Parameter Name (e.g. "Status")  | Character| | 
+| dfMeta | Value                    | Parameter Value (e.g. "Active")        | Character| | 
 
 Expected `Param` by `GroupLevel` for use in gsm reporting. Fine to add other Param values as needed. 
 
