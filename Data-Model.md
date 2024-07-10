@@ -1,6 +1,12 @@
 # Overview 
-![GSM Data Model (2)](https://github.com/Gilead-BioStats/gsm/assets/3680095/5db703d6-3494-400c-a93b-4eedb4138d36)
 
+## Example {gsm} data flow
+
+![gsm system diagram](https://github.com/Gilead-BioStats/gsm/assets/3680095/ef4b47aa-8c1d-4ca4-bd09-e0b3ad623650)
+
+## Detailed {gsm} data model
+
+![GSM Data Model (3)](https://github.com/Gilead-BioStats/gsm/assets/3680095/c5b4b704-87d2-403a-add0-8041bbc0c3f1)
 
 # Analytics data model
 
