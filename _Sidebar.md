@@ -2,7 +2,10 @@
 
 **Vignettes**
 
+
 [Data Pipeline](Data-Pipeline-Vignette)
+
+[Data Model](Data-Model)
 
 [Cookbook](Cookbook-Vignette) 
 
